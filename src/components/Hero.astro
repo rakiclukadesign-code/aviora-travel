@@ -76,12 +76,12 @@ import hero from '../assets/hero.webp';
   .c2 { top: 52%; width: 480px; height: 110px; animation-duration: 85s; animation-delay: -35s; background: rgb(255 255 255 / 0.11); }
   .c3 { top: 30%; width: 300px; height: 70px; animation-duration: 70s; animation-delay: -12s; background: rgb(255 200 130 / 0.14); }
   .swoosh { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 10px rgb(240 160 42 / 0.7)); }
-  .swoosh path { stroke-dasharray: 1600; animation: draw 9s ease-in-out infinite; }
+  .swoosh path { stroke-dasharray: 1600; animation: swoosh-draw 9s ease-in-out infinite; }
   .swoosh .sw2 { animation-delay: 0.5s; opacity: 0.7; }
   .dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--white); box-shadow: 0 0 12px 3px rgb(255 255 255 / 0.6); animation: twinkle 4s ease-in-out infinite; }
   .d1 { left: 62%; top: 20%; } .d2 { left: 78%; top: 38%; animation-delay: 1.2s; } .d3 { left: 88%; top: 16%; animation-delay: 2.1s; } .d4 { left: 70%; top: 58%; animation-delay: 0.6s; } .d5 { left: 94%; top: 48%; animation-delay: 3s; }
   @keyframes kb { from { transform: scale(1); } to { transform: scale(1.12) translate(-1.5%, 1%); } }
-  @keyframes draw { 0% { stroke-dashoffset: 1600; opacity: 0; } 10% { opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 1; } 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes swoosh-draw { 0% { stroke-dashoffset: 1600; opacity: 0; } 10% { opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 1; } 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
   @keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
   @keyframes twinkle { 0%, 100% { opacity: 0.15; transform: scale(0.7); } 50% { opacity: 0.95; transform: scale(1.25); } }
   @keyframes shine { from { background-position: -200% 0; } to { background-position: 200% 0; } }

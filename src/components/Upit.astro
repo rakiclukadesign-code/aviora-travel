@@ -7,7 +7,7 @@ const preview = import.meta.env.PUBLIC_PREVIEW === '1';
 const koraci = ['Pošaljete upit', 'Dobijate ponudu', 'Potvrđujemo kartu'];
 ---
 <section class="section upit" id="upit" aria-labelledby="upit-title">
-  <GlobeLines tone="sky" size={440} class="upit__globe" style="left:3vw;bottom:var(--space-16)" />
+  <GlobeLines tone="sky" size={440} side="l" class="upit__globe" style="bottom:var(--space-16)" />
   <div class="container upit__grid">
     <div class="upit__intro" data-reveal>
       <p class="eyebrow">Upit</p>
@@ -68,8 +68,6 @@ const koraci = ['Pošaljete upit', 'Dobijate ponudu', 'Potvrđujemo kartu'];
 </section>
 
 <style>
-  .upit :global(.upit__globe) { display: none; }
-  @media (min-width: 1024px) { .upit :global(.upit__globe) { display: block; } }
   .upit__grid { display: grid; gap: var(--space-12); align-items: start; }
   .upit__intro { max-width: 520px; }
   .steps { list-style: none; padding: 0; margin: var(--space-12) 0 0; display: grid; gap: 0; position: relative; }

@@ -18,7 +18,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 const datum = (d: Date) => `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}.`;
 ---
 <section class="section promo" id="promo" aria-labelledby="promo-title">
-  <GlobeLines tone="sky" size={460} style="right:2vw;top:0;translate:0 -50%" />
+  <GlobeLines tone="sky" size={460} side="l" style="top:0;translate:0 -50%" />
   <div class="container">
     <div class="promo__head" data-reveal>
       <div>

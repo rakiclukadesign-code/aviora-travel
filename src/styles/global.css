@@ -115,7 +115,11 @@ main { overflow-x: clip; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* Dekor: linije globusa i lukovi leta */
-.globe-lines { position: absolute; z-index: -1; pointer-events: none; width: min(var(--g, 520px), 88vw); height: auto; aspect-ratio: 1; }
+.globe-lines { --gs: min(var(--g, 520px), 78vw); position: absolute; z-index: -1; pointer-events: none; width: var(--gs); height: auto; aspect-ratio: 1; }
+/* Globusi stoje sa strane, tačno do pola isečeni ivicom ekrana */
+.globe-lines--l { left: calc(var(--gs) * -0.5); }
+.globe-lines--r { right: calc(var(--gs) * -0.5); }
+@keyframes arc-draw { to { stroke-dashoffset: 0; } }
 .globe-lines--sky { color: var(--sky); opacity: 0.22; }
 .globe-lines--white { color: var(--white); opacity: 0.12; }
 
@@ -123,7 +127,7 @@ main { overflow-x: clip; }
 .js [data-reveal] { opacity: 0; transform: translateY(var(--space-6)); transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out); transition-delay: calc(var(--d, 0) * 90ms); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 .arc path.arc__line { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.js .is-in .arc__line, .arc.is-in .arc__line { animation: draw 1.8s var(--ease-out) 0.2s forwards; }
+.js .is-in .arc__line, .arc.is-in .arc__line { animation: arc-draw 1.8s var(--ease-out) 0.2s forwards; }
 .arc circle { opacity: 0; }
 .is-in .arc circle, .arc.is-in circle { opacity: 1; transition: opacity 0.5s 0.3s; }
 .js .arc { opacity: 1; }
