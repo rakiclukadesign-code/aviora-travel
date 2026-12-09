@@ -49,7 +49,7 @@ const nav = [
     </nav>
 
     <div class="site-header__actions">
-      <a class="btn btn--primary btn--sm" href={u('#upit')} data-open-inquiry>Pošalji upit</a>
+      <a class="btn btn--primary btn--header" href={u('#upit')} data-open-inquiry>Pošalji upit</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="primary-nav" data-burger>
         <span class="sr-only">Meni</span><span class="burger__bars" aria-hidden="true"></span>
       </button>
@@ -62,6 +62,8 @@ const nav = [
   .site-header__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); height: var(--header-h); }
   .brand img { height: 58px; width: auto; }
   .site-header__actions { display: flex; align-items: center; gap: var(--space-2); }
+  .site-header .btn--header { width: auto; min-width: 132px; min-height: 44px; padding: 0 var(--space-4); }
+  @media (min-width: 1240px) { .site-header .btn--header { width: var(--btn-w); } }
 
   /* Mobilni meni: panel ispod headera */
   .nav { position: absolute; inset: var(--header-h) 0 auto 0; background: var(--white); border-bottom: 1px solid var(--line); padding: var(--space-2) var(--gutter) var(--space-6); display: none; max-height: calc(100dvh - var(--header-h)); overflow-y: auto; }
@@ -84,7 +86,7 @@ const nav = [
   .burger[aria-expanded='true'] .burger__bars::after { transform: translateY(-7px) rotate(-45deg); }
 
   /* Desktop: sve u jednom redu */
-  @media (min-width: 1140px) {
+  @media (min-width: 1240px) {
     .burger { display: none; }
     .nav { position: static; display: block; border: 0; padding: 0; max-height: none; overflow: visible; }
     .nav__list { flex-direction: row; align-items: center; gap: var(--space-1); }

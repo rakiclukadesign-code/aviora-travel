@@ -68,7 +68,7 @@ p { max-width: var(--measure); text-wrap: pretty; }
 /* Dugmad. Narandžasta ima --ink tekst (beli ne prolazi kontrast). */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
-  min-height: 48px; padding: 0 var(--space-6);
+  width: var(--btn-w); max-width: 100%; min-height: 52px; padding: 0 var(--space-4);
   border: 2px solid transparent; border-radius: var(--radius-pill);
   font-weight: var(--fw-semibold); font-size: var(--fs-sm); line-height: 1; white-space: nowrap;
   text-decoration: none;
@@ -79,7 +79,8 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .btn--primary:hover { background: var(--white); border-color: var(--orange); }
 .btn--outline-light { color: var(--white); border-color: rgb(255 255 255 / 0.7); }
 .btn--outline-light:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
-.btn--sm { min-height: 44px; padding: 0 var(--space-4); }
+/* Mobilni: dugmad u sadržaju su preko cele širine kolone (sva iste dužine) */
+@media (max-width: 639px) { .btn { width: min(100%, 264px); } }
 
 /* Ulazak elemenata (fade + translate). Mirovanje za reduced motion. */
 @keyframes rise { from { opacity: 0; transform: translateY(var(--space-6)); } to { opacity: 1; transform: none; } }

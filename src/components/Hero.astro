@@ -6,34 +6,33 @@ import { Picture } from 'astro:assets';
 import hero from '../assets/hero.webp';
 ---
 <section class="hero on-dark" id="pocetna" aria-labelledby="hero-title">
-  <Picture
-    id="hero-img"
-    class="hero__img"
-    src={hero}
-    alt="Putnički avion iznad oblaka u zalasku sunca"
-    formats={['avif']}
-    fallbackFormat="webp"
-    widths={[640, 960, 1280, 1600, 1920]}
-    sizes="100vw"
-    loading="eager"
-    fetchpriority="high"
-    decoding="async"
-  />
+  <div class="hero__bg" data-parallax aria-hidden="false">
+    <Picture
+      id="hero-img"
+      class="hero__img"
+      src={hero}
+      alt="Putnički avion iznad oblaka u zalasku sunca"
+      formats={['avif']}
+      fallbackFormat="webp"
+      widths={[640, 960, 1280, 1600, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
   <div class="hero__scrim" aria-hidden="true"></div>
 
-  <!-- Dekor: linije globusa i luk leta sa tačkama u narandžastoj -->
-  <svg class="hero__art" viewBox="0 0 640 420" fill="none" aria-hidden="true" focusable="false">
-    <g stroke="#fff" stroke-opacity=".3" stroke-width="1">
-      <circle cx="470" cy="330" r="250" />
-      <ellipse cx="470" cy="330" rx="90" ry="250" />
-      <ellipse cx="470" cy="330" rx="170" ry="250" />
-      <path d="M220 330H720M262 230H678M262 430H678M318 140H622" />
-    </g>
-    <path class="hero__arc" d="M70 372C190 170 390 120 586 196" pathLength="1" stroke="#F0A02A" stroke-width="2" stroke-linecap="round" />
-    <circle cx="70" cy="372" r="5" fill="#F0A02A" />
-    <circle class="hero__arc-end" cx="586" cy="196" r="5" fill="#F0A02A" />
-    <text x="84" y="396" fill="#fff" fill-opacity=".85" font-size="12" letter-spacing="1.2">BEOGRAD 44.8125° N, 20.4612° E</text>
-  </svg>
+  <!-- Animacija kao na demo sajtu: oblaci koji plutaju, narandžasti luk koji se iscrtava i zvezdice koje trepere -->
+  <div class="fx" aria-hidden="true">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+    <svg class="swoosh" viewBox="0 0 1200 600" preserveAspectRatio="none" focusable="false">
+      <defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#F0A02A" stop-opacity="0" /><stop offset=".45" stop-color="#F0A02A" stop-opacity=".9" /><stop offset="1" stop-color="#ffd9a0" /></linearGradient></defs>
+      <path class="sw1" d="M-40 560 C 260 520, 640 430, 1240 80" fill="none" stroke="url(#sw)" stroke-width="5" stroke-linecap="round" />
+      <path class="sw2" d="M-40 600 C 300 560, 700 480, 1240 150" fill="none" stroke="url(#sw)" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="dot d4"></span><span class="dot d5"></span>
+  </div>
 
   <div class="container hero__in">
     <div class="hero__copy">
@@ -64,22 +63,37 @@ import hero from '../assets/hero.webp';
 </section>
 
 <style>
-  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); color: var(--white); min-height: calc(100dvh - var(--header-h)); display: flex; }
-  .hero :global(.hero__img) { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 78% 40%; }
+  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); color: var(--white); display: flex; }
+  /* Pozadina je viša od hero-a (gore, 120px) da paralaksa nikad ne otkrije prazan prostor */
+  .hero__bg { position: absolute; left: 0; right: 0; top: -120px; bottom: 0; z-index: -3; will-change: transform; }
+  .hero__bg :global(picture) { display: block; width: 100%; height: 100%; }
+  .hero__bg :global(.hero__img) { width: 100%; height: 100%; object-fit: cover; object-position: 78% 40%; animation: kb 22s ease-in-out infinite alternate; }
   /* Scrim: samo koliko treba za čitljivost belog teksta */
   .hero__scrim { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, var(--scrim-strong) 0%, rgb(9 37 75 / 0.72) 48%, rgb(11 45 91 / 0.5) 78%, rgb(7 29 59 / 0.66) 100%); }
-  .hero__art { position: absolute; z-index: -1; right: -4%; bottom: 0; width: min(62vw, 760px); height: auto; display: none; }
-  .hero__arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s var(--ease-out) 0.6s forwards; }
-  .hero__arc-end { opacity: 0; animation: fadein 0.4s 2s forwards; }
-  html.pre:not(.pre-out) .hero__arc, html.pre:not(.pre-out) .hero__arc-end { animation-play-state: paused; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes fadein { to { opacity: 1; } }
+  .fx { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .cloud { position: absolute; left: 0; border-radius: 50%; background: rgb(255 255 255 / 0.16); filter: blur(34px); animation: drift 60s linear infinite; }
+  .c1 { top: 14%; width: 380px; height: 90px; }
+  .c2 { top: 52%; width: 480px; height: 110px; animation-duration: 85s; animation-delay: -35s; background: rgb(255 255 255 / 0.11); }
+  .c3 { top: 30%; width: 300px; height: 70px; animation-duration: 70s; animation-delay: -12s; background: rgb(255 200 130 / 0.14); }
+  .swoosh { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 10px rgb(240 160 42 / 0.7)); }
+  .swoosh path { stroke-dasharray: 1600; animation: draw 9s ease-in-out infinite; }
+  .swoosh .sw2 { animation-delay: 0.5s; opacity: 0.7; }
+  .dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--white); box-shadow: 0 0 12px 3px rgb(255 255 255 / 0.6); animation: twinkle 4s ease-in-out infinite; }
+  .d1 { left: 62%; top: 20%; } .d2 { left: 78%; top: 38%; animation-delay: 1.2s; } .d3 { left: 88%; top: 16%; animation-delay: 2.1s; } .d4 { left: 70%; top: 58%; animation-delay: 0.6s; } .d5 { left: 94%; top: 48%; animation-delay: 3s; }
+  @keyframes kb { from { transform: scale(1); } to { transform: scale(1.12) translate(-1.5%, 1%); } }
+  @keyframes draw { 0% { stroke-dashoffset: 1600; opacity: 0; } 10% { opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 1; } 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+  @keyframes twinkle { 0%, 100% { opacity: 0.15; transform: scale(0.7); } 50% { opacity: 0.95; transform: scale(1.25); } }
+  @keyframes shine { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+  /* Naglasak u naslovu: narandžasti sjaj koji prelazi preko teksta */
+  h1 em { background: linear-gradient(90deg, var(--orange), #ffd9a0, var(--orange)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 5s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .hero__bg :global(.hero__img), .cloud, .swoosh path, .dot, h1 em { animation: none; } .swoosh path { stroke-dashoffset: 0; } .dot { opacity: 0.6; } h1 em { color: var(--orange); background: none; } }
 
-  .hero__in { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-12); padding-block: var(--space-12) 0; }
+  .hero__in { display: flex; flex-direction: column; gap: var(--space-8); padding-block: var(--space-12) 0; }
   .hero__copy { max-width: 780px; padding-top: var(--space-4); }
   .hero__eyebrow { font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--orange); margin-bottom: var(--space-4); }
   h1 { color: var(--white); font-size: var(--fs-display); max-width: 21ch; text-wrap: balance; }
-  h1 em { font-style: normal; color: var(--orange); }
+  h1 em { font-style: normal; }
   .hero__lead { margin-top: var(--space-6); font-size: var(--fs-md); color: var(--on-dark-muted); max-width: 46ch; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
 
@@ -98,19 +112,28 @@ import hero from '../assets/hero.webp';
   .field input::placeholder { color: var(--muted); opacity: 1; }
   .field input:hover { border-color: var(--sky); }
   .field input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); background: var(--white); }
-  .quick__submit { width: 100%; margin-top: var(--space-1); }
+  .quick__submit { margin-top: var(--space-1); }
 
   @media (max-width: 359px) { .quick { padding-inline: var(--space-4); } .quick__type span { font-size: var(--fs-xs); padding: 0 var(--space-2); } }
   @media (min-width: 640px) {
     .quick__type { display: inline-grid; grid-template-columns: auto auto; }
     .quick__grid { grid-template-columns: 1fr 1fr; }
-    .quick__submit { grid-column: 1 / -1; }
+    .quick__submit { grid-column: 1 / -1; justify-self: start; }
   }
   @media (min-width: 1024px) {
-    .hero__in { padding-top: var(--space-12); }
+    .hero__in { padding-top: var(--space-16); gap: var(--space-12); }
     .hero__scrim { background: linear-gradient(90deg, var(--scrim-strong) 0%, rgb(11 45 91 / 0.55) 42%, transparent 78%); }
-    .hero__art { display: block; }
-    .quick__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
-    .quick__submit { grid-column: auto; width: auto; }
+      .quick__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) var(--btn-w); align-items: end; }
+    .quick__submit { grid-column: auto; justify-self: stretch; width: var(--btn-w); }
   }
 </style>
+
+<script>
+  // Paralaksa pozadine (kao na demo sajtu): slika se pomera sporije od stranice. Samo transform, jedan rAF po scroll-u.
+  const bg = document.querySelector<HTMLElement>('[data-parallax]');
+  if (bg && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const update = () => { const y = Math.min(window.scrollY, 480); bg.style.transform = `translateY(${y * 0.25}px)`; ticking = false; };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  }
+</script>

@@ -89,7 +89,8 @@ const koraci = ['Pošaljete upit', 'Dobijate ponudu', 'Potvrđujemo kartu'];
   .consent input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--navy); }
   .consent a { color: var(--blue); }
   .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-  .form__submit { width: 100%; min-height: 52px; }
+  .form__submit { min-height: 52px; }
+  @media (min-width: 640px) { .form__submit { justify-self: start; } }
   .form__submit[disabled] { opacity: 0.7; cursor: progress; }
   .status { padding: var(--space-4); border-radius: var(--radius-sm); font-weight: var(--fw-medium); }
   .status[data-state='ok'] { background: var(--surface); color: var(--navy); border: 1px solid var(--sky); }
