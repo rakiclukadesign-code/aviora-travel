@@ -30,7 +30,8 @@ const prednosti = [
 <style>
   .lowcost__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-12); }
   .lowcost__head .section__lead { margin-top: 0; max-width: 52ch; }
-  .lowcost :global(.lowcost__photo) { width: 100%; }
+  .lowcost :global(.lowcost__photo) { width: 100%; aspect-ratio: 4 / 3 !important; }
+  @media (min-width: 640px) { .lowcost :global(.lowcost__photo) { aspect-ratio: 16 / 9 !important; } }
   .lowcost__list { list-style: none; padding: 0; margin: var(--space-12) 0 0; display: grid; gap: var(--space-8); }
   .lowcost__list li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-6); row-gap: var(--space-1); align-items: baseline; }
   .lowcost__num { grid-row: span 2; font-size: var(--fs-2xl); font-weight: var(--fw-heading); color: var(--sky); line-height: 1; letter-spacing: var(--ls-heading); }

@@ -67,7 +67,7 @@ import hero from '../assets/hero.webp';
   .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); color: var(--white); min-height: calc(100dvh - var(--header-h)); display: flex; }
   .hero :global(.hero__img) { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 78% 40%; }
   /* Scrim: samo koliko treba za čitljivost belog teksta */
-  .hero__scrim { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, var(--scrim-strong) 0%, var(--scrim-soft) 55%, rgb(7 29 59 / 0.62) 100%); }
+  .hero__scrim { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, var(--scrim-strong) 0%, rgb(9 37 75 / 0.72) 48%, rgb(11 45 91 / 0.5) 78%, rgb(7 29 59 / 0.66) 100%); }
   .hero__art { position: absolute; z-index: -1; right: -4%; bottom: 0; width: min(62vw, 760px); height: auto; display: none; }
   .hero__arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s var(--ease-out) 0.6s forwards; }
   .hero__arc-end { opacity: 0; animation: fadein 0.4s 2s forwards; }
@@ -85,12 +85,13 @@ import hero from '../assets/hero.webp';
 
   /* Brza pretraga: bela traka usađena u dno hero-a */
   .quick { background: var(--white); color: var(--ink); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: var(--space-6) var(--space-6) var(--space-8); box-shadow: var(--shadow-soft); }
-  .quick__type { display: inline-flex; border: 0; padding: var(--space-1); margin: 0 0 var(--space-4); background: var(--surface); border-radius: var(--radius-pill); }
+  .quick__type { display: grid; grid-template-columns: 1fr 1fr; border: 0; padding: var(--space-1); margin: 0 0 var(--space-4); background: var(--surface); border-radius: var(--radius-pill); }
   .quick__type label { cursor: pointer; }
   .quick__type input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .quick__type span { display: block; padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--muted); transition: background-color var(--dur-fast), color var(--dur-fast); }
+  .quick__type span { display: block; text-align: center; white-space: nowrap; min-height: 44px; line-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-pill); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--muted); transition: background-color var(--dur-fast), color var(--dur-fast); }
   .quick__type input:checked + span { background: var(--navy); color: var(--white); }
   .quick__type input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .field input[type='date'] { -webkit-appearance: none; appearance: none; display: block; text-align: left; }
   .quick__grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
   .field { display: grid; gap: var(--space-1); font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--muted); letter-spacing: 0.02em; }
   .field input { width: 100%; min-width: 0; min-height: 48px; padding: 0 var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: var(--fs-base); font-weight: var(--fw-medium); color: var(--ink); transition: border-color var(--dur-fast), background-color var(--dur-fast); }
@@ -99,7 +100,9 @@ import hero from '../assets/hero.webp';
   .field input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); background: var(--white); }
   .quick__submit { width: 100%; margin-top: var(--space-1); }
 
+  @media (max-width: 359px) { .quick { padding-inline: var(--space-4); } .quick__type span { font-size: var(--fs-xs); padding: 0 var(--space-2); } }
   @media (min-width: 640px) {
+    .quick__type { display: inline-grid; grid-template-columns: auto auto; }
     .quick__grid { grid-template-columns: 1fr 1fr; }
     .quick__submit { grid-column: 1 / -1; }
   }

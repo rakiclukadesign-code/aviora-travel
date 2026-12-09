@@ -108,7 +108,8 @@ html.pre:not(.pre-out) [data-rise] { animation-play-state: paused; }
 
 /* Fotografije: isto zaobljenje svuda */
 .photo { border-radius: var(--radius-lg); overflow: hidden; background: var(--line-soft); }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo picture { display: block; width: 100%; height: 100%; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* Dekor: linije globusa i lukovi leta */
 .globe-lines { position: absolute; z-index: -1; pointer-events: none; }
