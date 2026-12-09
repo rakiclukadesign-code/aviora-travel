@@ -1,0 +1,104 @@
+# Pages CMS konfiguracija (https://pagescms.org)
+# Sva polja imaju srpske nazive i kratka uputstva. Posle čuvanja izmene se pojave za 1-2 minuta.
+media:
+  input: src/assets/ponude
+  output: ../../assets/ponude   # putanja koja se upisuje u fajl ponude (relativno od src/content/ponude)
+
+content:
+  - name: ponude
+    label: Promotivne ponude
+    type: collection
+    path: src/content/ponude
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    subfolders: false
+    view:
+      fields: [grad, region, vaziDo, prikazi]
+      primary: grad
+      sort: [redosled, grad]
+      default:
+        sort: redosled
+        order: asc
+    fields:
+      - name: grad
+        label: Grad
+        type: string
+        required: true
+        description: Naziv destinacije, npr. Rim. Najviše 30 karaktera.
+        options:
+          maxlength: 30
+      - name: region
+        label: Region
+        type: select
+        required: true
+        description: Po ovome kupci filtriraju ponude.
+        options:
+          values: [Evropa, Bliski istok, Afrika, Azija, Amerika, Okeanija]
+      - name: kratakOpis
+        label: Kratak opis
+        type: string
+        required: true
+        description: Jedna rečenica koja se vidi na kartici. Najviše 90 karaktera.
+        options:
+          maxlength: 90
+      - name: slika
+        label: Slika
+        type: image
+        required: false
+        description: Slika vertikalna, min. 1200px širine. Ako je ne dodate, kartica se prikazuje samo tekstom.
+      - name: cenaOd
+        label: Cena od (EUR)
+        type: number
+        required: false
+        description: Opciono. Samo broj, npr. 199. Ako ostane prazno, cena se ne prikazuje.
+      - name: vaziDo
+        label: Važi do
+        type: date
+        required: true
+        description: Poslednji dan važenja ponude. Posle ovog datuma ponuda se sama sakriva.
+        options:
+          format: yyyy-MM-dd
+      - name: prikazi
+        label: Prikaži na sajtu
+        type: boolean
+        default: true
+        description: Isključite da privremeno sakrijete ponudu bez brisanja.
+      - name: redosled
+        label: Redosled
+        type: number
+        default: 100
+        description: Manji broj se prikazuje ranije (1 je prva ponuda).
+
+  - name: red-letenja
+    label: Red letenja
+    type: file
+    path: src/data/red-letenja.json
+    format: json
+    fields:
+      - name: redovi
+        label: Redovi
+        type: object
+        list: true
+        description: Svaki red je jedna linija. Posle čuvanja sačekajte 1-2 minuta da se izmena pojavi.
+        fields:
+          - name: destinacija
+            label: Destinacija
+            type: string
+            required: true
+            description: Npr. Pariz.
+            options:
+              maxlength: 40
+          - name: dani
+            label: Dani
+            type: string
+            required: true
+            description: Dani letenja, npr. Pon, Sre, Pet.
+            options:
+              maxlength: 40
+          - name: status
+            label: Status
+            type: string
+            required: true
+            description: Npr. Redovno ili Na upit.
+            options:
+              maxlength: 30

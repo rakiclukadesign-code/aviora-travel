@@ -1,0 +1,5 @@
+# Kopirati u .dev.vars za lokalni razvoj (wrangler pages dev). Pravi .dev.vars se NE commit-uje.
+RESEND_API_KEY=
+TURNSTILE_SECRET_KEY=
+MAIL_FROM="Aviora Travel <upit@avioratravel.rs>"
+MAIL_TO=office@avioratravel.rs
