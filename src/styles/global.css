@@ -92,3 +92,43 @@ html.pre:not(.pre-out) [data-rise] { animation-play-state: paused; }
   [data-rise] { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ---------- Sekcije: zajednički ritam ---------- */
+.section { padding-block: var(--section-y); position: relative; isolation: isolate; overflow: hidden; }
+.section--tight-top { padding-top: var(--space-12); }
+.section h2 { font-size: var(--fs-2xl); max-width: 20ch; }
+.section__lead { margin-top: var(--space-4); font-size: var(--fs-md); color: var(--muted); }
+.eyebrow { font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--blue); margin-bottom: var(--space-3); }
+
+/* Lista sa kvačicama (linija + tačka, bez ikonica u krugu) */
+.ticks { list-style: none; padding: 0; display: grid; gap: var(--space-3); margin-top: var(--space-8); }
+.ticks li { position: relative; padding-left: var(--space-8); }
+.ticks li::before { content: ''; position: absolute; left: 0; top: 0.8em; width: var(--space-4); height: 2px; background: var(--orange); }
+.ticks li::after { content: ''; position: absolute; left: var(--space-4); top: calc(0.8em - 2px); width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+
+/* Fotografije: isto zaobljenje svuda */
+.photo { border-radius: var(--radius-lg); overflow: hidden; background: var(--line-soft); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Dekor: linije globusa i lukovi leta */
+.globe-lines { position: absolute; z-index: -1; pointer-events: none; }
+.globe-lines--sky { color: var(--sky); opacity: 0.22; }
+.globe-lines--white { color: var(--white); opacity: 0.12; }
+
+/* Otkrivanje na scroll (samo kad je JS aktivan, da bez JS-a sve ostane vidljivo) */
+.js [data-reveal] { opacity: 0; transform: translateY(var(--space-6)); transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out); transition-delay: calc(var(--d, 0) * 90ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.arc path.arc__line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .is-in .arc__line, .arc.is-in .arc__line { animation: draw 1.8s var(--ease-out) 0.2s forwards; }
+.arc circle { opacity: 0; }
+.is-in .arc circle, .arc.is-in circle { opacity: 1; transition: opacity 0.5s 0.3s; }
+.js .arc { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .arc path.arc__line { stroke-dashoffset: 0; animation: none !important; }
+  .arc circle { opacity: 1; }
+}
+
+/* Dugme: navy (sekundarno, na beloj pozadini). Beli tekst na --navy: kontrast ~14:1. */
+.btn--navy { background: var(--navy); color: var(--white); }
+.btn--navy:hover { background: var(--blue); }

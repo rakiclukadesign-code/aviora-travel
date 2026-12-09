@@ -1,0 +1,58 @@
+---
+import Photo from './Photo.astro';
+import GlobeLines from './GlobeLines.astro';
+import avio from '../assets/avio.webp';
+
+const potkategorije = [
+  { naslov: 'Poslovna putovanja', tekst: 'Fleksibilne karte i brza organizacija za vaš tim.' },
+  { naslov: 'Porodična putovanja', tekst: 'Zajednička rezervacija i saveti za najbolje termine.' },
+  { naslov: 'Biznis klasa', tekst: 'Udobnost na dugim linijama po povoljnim uslovima.' },
+  { naslov: 'Grupe', tekst: 'Posebni uslovi za veće grupe putnika.' },
+];
+---
+<section class="section avio" id="avio-karte" aria-labelledby="avio-title">
+  <GlobeLines tone="sky" size={640} style="right:-220px;top:-160px" />
+  <div class="container">
+    <div class="avio__top">
+      <div class="avio__copy" data-reveal>
+        <p class="eyebrow">Avio karte</p>
+        <h2 id="avio-title">Karte za svaku destinaciju, po najboljoj ceni</h2>
+        <p class="section__lead">Radimo sa velikim brojem avio kompanija i pronalazimo najpovoljniju kombinaciju leta za vaš termin. Za poslovna i privatna putovanja, u jednom pravcu ili povratno, u ekonomskoj i biznis klasi.</p>
+        <ul class="ticks" role="list">
+          <li>Domaći i međunarodni letovi</li>
+          <li>Grupna rezervacija za porodice i firme</li>
+          <li>Pomoć oko promene i otkazivanja karata</li>
+          <li>Jasna ponuda bez skrivenih troškova</li>
+        </ul>
+        <a class="btn btn--navy" href="/#upit" data-inquiry-type="Avio karta">Zatraži ponudu</a>
+      </div>
+      <Photo class="avio__photo" src={avio} alt="Putnici na aerodromu" sizes="(min-width: 1024px) 560px, 100vw" ratio="4 / 5" widths={[480, 720, 960, 1200]} />
+    </div>
+
+    <dl class="avio__ledger">
+      {potkategorije.map((p, i) => (
+        <div data-reveal style={`--d:${i}`}>
+          <dt>{p.naslov}</dt>
+          <dd>{p.tekst}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .avio__top { display: grid; gap: var(--space-12); align-items: center; }
+  .avio__copy { max-width: 560px; }
+  .avio__copy .btn { margin-top: var(--space-8); }
+  .avio :global(.avio__photo) { width: 100%; }
+  .avio__ledger { margin-top: var(--space-16); display: grid; gap: 0; grid-template-columns: 1fr; }
+  .avio__ledger > div { padding: var(--space-6) 0; border-top: 1px solid var(--line); }
+  dt { font-weight: var(--fw-heading); color: var(--navy); font-size: var(--fs-lg); letter-spacing: var(--ls-heading); }
+  dd { margin: var(--space-2) 0 0; color: var(--muted); max-width: 32ch; }
+  @media (min-width: 640px) { .avio__ledger { grid-template-columns: 1fr 1fr; column-gap: var(--space-8); } }
+  @media (min-width: 1024px) {
+    .avio__top { grid-template-columns: 1.1fr 0.9fr; gap: var(--space-24); }
+    .avio__ledger { grid-template-columns: repeat(4, 1fr); }
+    .avio__ledger > div { border-top: 2px solid var(--navy); }
+  }
+</style>

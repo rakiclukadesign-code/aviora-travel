@@ -1,0 +1,52 @@
+---
+import Photo from './Photo.astro';
+import GlobeLines from './GlobeLines.astro';
+import putovanja from '../assets/putovanja.webp';
+---
+<section class="section putovanja" id="putovanja" aria-labelledby="put-title">
+  <div class="container">
+    <div class="putovanja__grid">
+      <Photo class="putovanja__photo" src={putovanja} alt="Odmor na tropskoj plaži" sizes="(min-width: 1024px) 600px, 100vw" ratio="4 / 3" widths={[480, 720, 960, 1200]} />
+      <div class="putovanja__copy" data-reveal>
+        <h2 id="put-title">Individualna putovanja</h2>
+        <p class="section__lead">Kreiramo putovanje po vašoj meri: let, smeštaj, transferi i izleti. Recite nam gde i kada, a mi osmišljavamo ostalo.</p>
+        <ul class="ticks" role="list">
+          <li>Evropski gradovi i egzotične destinacije</li>
+          <li>Letovanja i zimovanja</li>
+          <li>Medeni mesec i posebne prilike</li>
+          <li>Smeštaj i transferi po izboru</li>
+        </ul>
+        <a class="btn btn--primary" href="/#upit" data-inquiry-type="Individualno putovanje">Isplaniraj putovanje</a>
+      </div>
+    </div>
+
+    <!-- Putno osiguranje: tekstualni blok sa linijom, bez fotografije -->
+    <div class="osiguranje" id="osiguranje" data-reveal>
+      <GlobeLines tone="sky" size={420} style="right:-120px;bottom:-200px" />
+      <h2>Putno osiguranje</h2>
+      <div class="osiguranje__body">
+        <p class="section__lead" style="margin-top:0">Putujte bezbrižno uz zdravstveno putno osiguranje za sve destinacije. Pomažemo da izaberete paket koji odgovara vašem putovanju.</p>
+        <ul class="ticks" role="list">
+          <li>Pokriće medicinskih troškova u inostranstvu</li>
+          <li>Osiguranje prtljaga i otkazivanja putovanja</li>
+          <li>Paketi za pojedince i porodice</li>
+        </ul>
+        <a class="btn btn--navy" href="/#upit" data-inquiry-type="Putno osiguranje">Zatraži osiguranje</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .putovanja__grid { display: grid; gap: var(--space-12); align-items: center; }
+  .putovanja__copy { max-width: 540px; }
+  .putovanja__copy .btn { margin-top: var(--space-8); }
+  .putovanja :global(.putovanja__photo) { width: 100%; }
+  .osiguranje { position: relative; isolation: isolate; overflow: hidden; margin-top: var(--space-24); padding: var(--space-12) var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-lg); display: grid; gap: var(--space-6); }
+  .osiguranje__body .btn { margin-top: var(--space-8); }
+  .osiguranje__body .ticks { margin-top: var(--space-6); }
+  @media (min-width: 1024px) {
+    .putovanja__grid { grid-template-columns: 1.05fr 0.95fr; gap: var(--space-16); }
+    .osiguranje { grid-template-columns: 0.8fr 1.2fr; gap: var(--space-16); padding: var(--space-16); }
+  }
+</style>

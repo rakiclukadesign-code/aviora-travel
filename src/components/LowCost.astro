@@ -1,0 +1,45 @@
+---
+import Photo from './Photo.astro';
+import lowcost from '../assets/lowcost.webp';
+
+const prednosti = [
+  { br: '01', naslov: 'Najniže cene', tekst: 'Poredimo desetine linija i termina da vam nađemo najjeftiniji let.' },
+  { br: '02', naslov: 'Bez iznenađenja', tekst: 'Unapred vam objasnimo uslove za prtljag i dodatne usluge.' },
+  { br: '03', naslov: 'Rezervacija za vas', tekst: 'Mi obavljamo rezervaciju, vi samo birate datum.' },
+];
+---
+<section class="section lowcost" id="low-cost" aria-labelledby="lc-title">
+  <div class="container">
+    <div class="lowcost__head" data-reveal>
+      <h2 id="lc-title">Putujte više, plaćajte manje</h2>
+      <p class="section__lead">Pronalazimo najpovoljnije low cost letove iz Beograda i regiona i pomažemo oko prtljaga, sedišta i prijave na let.</p>
+    </div>
+    <Photo class="lowcost__photo" src={lowcost} alt="Putnik ulazi u low cost avion" sizes="(min-width: 1240px) 1176px, 100vw" ratio="16 / 9" widths={[640, 960, 1200]} />
+    <ol class="lowcost__list" role="list">
+      {prednosti.map((p, i) => (
+        <li data-reveal style={`--d:${i}`}>
+          <span class="lowcost__num tnum" aria-hidden="true">{p.br}</span>
+          <h3>{p.naslov}</h3>
+          <p>{p.tekst}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .lowcost__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-12); }
+  .lowcost__head .section__lead { margin-top: 0; max-width: 52ch; }
+  .lowcost :global(.lowcost__photo) { width: 100%; }
+  .lowcost__list { list-style: none; padding: 0; margin: var(--space-12) 0 0; display: grid; gap: var(--space-8); }
+  .lowcost__list li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-6); row-gap: var(--space-1); align-items: baseline; }
+  .lowcost__num { grid-row: span 2; font-size: var(--fs-2xl); font-weight: var(--fw-heading); color: var(--sky); line-height: 1; letter-spacing: var(--ls-heading); }
+  h3 { font-size: var(--fs-lg); }
+  .lowcost__list p { color: var(--muted); }
+  @media (min-width: 768px) {
+    .lowcost__list { grid-template-columns: repeat(3, 1fr); gap: var(--space-12); }
+    .lowcost__list li { grid-template-columns: 1fr; align-items: start; padding-top: var(--space-6); border-top: 1px solid var(--line); }
+    .lowcost__num { grid-row: auto; margin-bottom: var(--space-3); }
+  }
+  @media (min-width: 1024px) { .lowcost :global(.lowcost__photo) { aspect-ratio: 21 / 9 !important; } }
+</style>

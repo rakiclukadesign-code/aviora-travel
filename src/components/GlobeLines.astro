@@ -1,0 +1,11 @@
+---
+// Dekor: fine linije globusa (meridijani i paralele). tone: 'sky' na beloj, 'white' na navy.
+interface Props { tone?: 'sky' | 'white'; size?: number; class?: string; style?: string }
+const { tone = 'sky', size = 520, class: cls, style } = Astro.props;
+---
+<svg class:list={['globe-lines', `globe-lines--${tone}`, cls]} style={style} width={size} height={size} viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.5" aria-hidden="true" focusable="false">
+  <circle cx="100" cy="100" r="96" />
+  <ellipse cx="100" cy="100" rx="32" ry="96" />
+  <ellipse cx="100" cy="100" rx="64" ry="96" />
+  <path d="M100 4V196M4 100H196M18 60H182M18 140H182M44 28H156M44 172H156" />
+</svg>
