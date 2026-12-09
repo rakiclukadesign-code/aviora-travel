@@ -75,8 +75,8 @@ p { max-width: var(--measure); text-wrap: pretty; }
   transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
 }
 .btn:active { transform: translateY(1px) scale(0.99); }
-.btn--primary { background: var(--orange); color: var(--ink); }
-.btn--primary:hover { background: var(--white); border-color: var(--orange); }
+.btn--primary { background: var(--orange); color: var(--white); }
+.btn--primary:hover { background: var(--white); border-color: var(--orange); color: var(--ink); }
 .btn--outline-light { color: var(--white); border-color: rgb(255 255 255 / 0.7); }
 .btn--outline-light:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
 /* Mobilni: dugmad u sadržaju su preko cele širine kolone (sva iste dužine) */
