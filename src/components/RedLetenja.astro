@@ -5,7 +5,7 @@ import GlobeLines from './GlobeLines.astro';
 import data from '../data/red-letenja.json';
 ---
 <section class="section letenja on-dark" id="red-letenja" aria-labelledby="rl-title">
-  <GlobeLines tone="white" size={720} style="right:-260px;top:-200px" />
+  <GlobeLines tone="white" size={560} style="right:4vw;top:50%;translate:0 -50%" />
   <div class="container letenja__grid">
     <div class="letenja__copy" data-reveal>
       <h2 id="rl-title">Red letenja sa aerodroma Beograd</h2>
@@ -29,7 +29,7 @@ import data from '../data/red-letenja.json';
 </section>
 
 <style>
-  .letenja { background: var(--navy); color: var(--white); }
+  .letenja { background: var(--navy); color: var(--white); isolation: isolate; }
   .letenja h2 { color: var(--white); }
   .letenja__grid { display: grid; gap: var(--space-12); align-items: center; }
   .letenja__lead { margin: var(--space-6) 0 var(--space-8); color: var(--on-dark-muted); font-size: var(--fs-md); }

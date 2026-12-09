@@ -1,5 +1,6 @@
 ---
 import Photo from './Photo.astro';
+import GlobeLines from './GlobeLines.astro';
 import lowcost from '../assets/lowcost.webp';
 
 const prednosti = [
@@ -9,6 +10,7 @@ const prednosti = [
 ];
 ---
 <section class="section lowcost" id="low-cost" aria-labelledby="lc-title">
+  <GlobeLines tone="sky" size={480} style="left:3vw;top:100%;translate:0 -32%" />
   <div class="container">
     <div class="lowcost__head" data-reveal>
       <h2 id="lc-title">Putujte više, plaćajte manje</h2>

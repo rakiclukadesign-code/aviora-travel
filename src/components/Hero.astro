@@ -124,7 +124,7 @@ import hero from '../assets/hero.webp';
     /* Desktop: hero ima visinu ekrana; višak prostora ide iznad naslova, a forma ostaje odmah ispod dugmadi */
     .hero { min-height: clamp(660px, calc(100dvh - var(--header-h) - 32px), 840px); }
     .hero__in { padding-top: var(--space-16); gap: var(--space-12); }
-    .hero__copy { margin-top: auto; }
+    .hero__copy { margin-top: auto; margin-bottom: var(--space-8); }
     .hero__scrim { background: linear-gradient(90deg, var(--scrim-strong) 0%, rgb(11 45 91 / 0.55) 42%, transparent 78%); }
       .quick__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) var(--btn-w); align-items: end; }
     .quick__submit { grid-column: auto; justify-self: stretch; width: var(--btn-w); }

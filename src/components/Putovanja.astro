@@ -1,7 +1,6 @@
 ---
 import { u } from '../lib/url';
 import Photo from './Photo.astro';
-import GlobeLines from './GlobeLines.astro';
 import putovanja from '../assets/putovanja.webp';
 ---
 <section class="section putovanja" id="putovanja" aria-labelledby="put-title">
@@ -23,7 +22,6 @@ import putovanja from '../assets/putovanja.webp';
 
     <!-- Putno osiguranje: tekstualni blok sa linijom, bez fotografije -->
     <div class="osiguranje" id="osiguranje" data-reveal>
-      <GlobeLines tone="sky" size={420} style="right:-120px;bottom:-200px" />
       <h2>Putno osiguranje</h2>
       <div class="osiguranje__body">
         <p class="section__lead" style="margin-top:0">Putujte bezbrižno uz zdravstveno putno osiguranje za sve destinacije. Pomažemo da izaberete paket koji odgovara vašem putovanju.</p>

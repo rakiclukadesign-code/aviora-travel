@@ -18,7 +18,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 const datum = (d: Date) => `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}.`;
 ---
 <section class="section promo" id="promo" aria-labelledby="promo-title">
-  <GlobeLines tone="sky" size={560} style="left:-240px;top:-120px" />
+  <GlobeLines tone="sky" size={460} style="right:2vw;top:0;translate:0 -50%" />
   <div class="container">
     <div class="promo__head" data-reveal>
       <div>
@@ -98,7 +98,7 @@ const datum = (d: Date) => `${String(d.getUTCDate()).padStart(2, '0')}.${String(
   /* Bez slike: čist tipografski prikaz (bela kartica sa linijama globusa) */
   .card:has(.card__body--text) { background: var(--white); color: var(--ink); border: 1px solid var(--line); aspect-ratio: 4 / 5; }
   .card:has(.card__body--text)::after { display: none; }
-  .card :global(.card__globe) { right: -80px; top: -80px; z-index: -1; }
+  .card :global(.card__globe) { right: var(--space-6); top: var(--space-6); --g: 160px; z-index: -1; }
   .card__body--text h3 { color: var(--navy); font-size: var(--fs-2xl); }
   .card__body--text .card__desc, .card__body--text .card__meta { color: var(--muted); }
   .card__body--text .card__region { color: var(--blue); }

@@ -95,7 +95,9 @@ html.pre:not(.pre-out) [data-rise] { animation-play-state: paused; }
 }
 
 /* ---------- Sekcije: zajednički ritam ---------- */
-.section { padding-block: var(--section-y); position: relative; isolation: isolate; overflow: hidden; }
+/* Sekcije ne seku dekor: globusi smeju da zalaze u susedne sekcije (z-index -1 ide iza sadržaja). */
+.section { padding-block: var(--section-y); position: relative; }
+main { overflow-x: clip; }
 .section--tight-top { padding-top: var(--space-12); }
 .section h2 { font-size: var(--fs-2xl); max-width: 20ch; }
 .section__lead { margin-top: var(--space-4); font-size: var(--fs-md); color: var(--muted); }
@@ -113,7 +115,7 @@ html.pre:not(.pre-out) [data-rise] { animation-play-state: paused; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* Dekor: linije globusa i lukovi leta */
-.globe-lines { position: absolute; z-index: -1; pointer-events: none; }
+.globe-lines { position: absolute; z-index: -1; pointer-events: none; width: min(var(--g, 520px), 88vw); height: auto; aspect-ratio: 1; }
 .globe-lines--sky { color: var(--sky); opacity: 0.22; }
 .globe-lines--white { color: var(--white); opacity: 0.12; }
 
