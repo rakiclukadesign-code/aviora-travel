@@ -1,0 +1,49 @@
+---
+// Red letenja: čista tipografija inspirisana tablama polazaka. Podaci iz src/data/red-letenja.json (CMS).
+import GlobeLines from './GlobeLines.astro';
+import data from '../data/red-letenja.json';
+---
+<section class="section letenja on-dark" id="red-letenja" aria-labelledby="rl-title">
+  <GlobeLines tone="white" size={720} style="right:-260px;top:-200px" />
+  <div class="container letenja__grid">
+    <div class="letenja__copy" data-reveal>
+      <h2 id="rl-title">Red letenja sa aerodroma Beograd</h2>
+      <p class="letenja__lead">Zanima vas koje linije i koji dani odgovaraju vašem planu? Pošaljite nam destinaciju i okvirni termin, a mi ćemo vam poslati pregled dostupnih letova sa vremenima polaska i dolaska.</p>
+      <a class="btn btn--primary" href="/#upit" data-inquiry-type="Red letenja">Zatraži red letenja</a>
+    </div>
+
+    <div class="board" data-reveal style="--d:1" role="table" aria-label="Red letenja sa aerodroma Beograd">
+      <div class="board__row board__row--head" role="row">
+        <span role="columnheader">Destinacija</span><span role="columnheader">Dani</span><span role="columnheader">Status</span>
+      </div>
+      {data.redovi.map((r) => (
+        <div class="board__row" role="row">
+          <span role="cell" data-label="Destinacija" class="board__dest">{r.destinacija}</span>
+          <span role="cell" data-label="Dani" class="tnum">{r.dani}</span>
+          <span role="cell" data-label="Status" class="board__status">{r.status}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .letenja { background: var(--navy); color: var(--white); }
+  .letenja h2 { color: var(--white); }
+  .letenja__grid { display: grid; gap: var(--space-12); align-items: center; }
+  .letenja__lead { margin: var(--space-6) 0 var(--space-8); color: var(--on-dark-muted); font-size: var(--fs-md); }
+  .board { background: var(--navy-deep); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-6); font-variant-numeric: tabular-nums; }
+  .board__row { display: grid; grid-template-columns: 1fr; gap: var(--space-1); padding: var(--space-4) 0; border-bottom: 1px solid var(--on-dark-line); font-size: var(--fs-md); letter-spacing: 0.04em; text-transform: uppercase; }
+  .board__row:last-child { border-bottom: 0; }
+  .board__row--head { display: none; font-size: var(--fs-xs); letter-spacing: var(--ls-eyebrow); color: var(--on-dark-muted); font-weight: var(--fw-semibold); }
+  .board__dest { font-weight: var(--fw-heading); font-size: var(--fs-lg); }
+  .board__status { color: var(--orange); font-weight: var(--fw-semibold); }
+  /* Mobilni: tabela prelazi u listu sa oznakama */
+  .board__row span[data-label]:not(.board__dest)::before { content: attr(data-label) ': '; color: var(--on-dark-muted); font-size: var(--fs-xs); letter-spacing: 0.08em; }
+  @media (min-width: 640px) {
+    .board__row, .board__row--head { grid-template-columns: 1.4fr 1fr 0.8fr; gap: var(--space-4); align-items: center; }
+    .board__row--head { display: grid; }
+    .board__row span[data-label]:not(.board__dest)::before { content: none; }
+  }
+  @media (min-width: 1024px) { .letenja__grid { grid-template-columns: 0.9fr 1.1fr; gap: var(--space-24); } }
+</style>

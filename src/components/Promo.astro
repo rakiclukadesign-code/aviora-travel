@@ -1,0 +1,140 @@
+---
+// Promotivne ponude: kartice iz content collection "ponude". Ne prikazuju se ponude sa prikazi=false
+// niti one kojima je prošao datum "vaziDo" (filtrira se pri build-u I na klijentu, jer se sajt ne gradi svaki dan).
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import GlobeLines from './GlobeLines.astro';
+import FlightArc from './FlightArc.astro';
+
+const danas = Date.now();
+const sve = await getCollection('ponude');
+const ponude = sve
+  .filter((p) => p.data.prikazi && p.data.vaziDo.getTime() + 86_400_000 > danas)
+  .sort((a, b) => a.data.redosled - b.data.redosled || a.data.grad.localeCompare(b.data.grad, 'sr-Latn'));
+const regioni = [...new Set(ponude.map((p) => p.data.region))];
+
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const datum = (d: Date) => `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}.`;
+---
+<section class="section promo" id="promo" aria-labelledby="promo-title">
+  <GlobeLines tone="sky" size={560} style="left:-240px;top:-120px" />
+  <div class="container">
+    <div class="promo__head" data-reveal>
+      <div>
+        <p class="eyebrow">Promotivne ponude</p>
+        <h2 id="promo-title">Aktuelne promocije</h2>
+        <p class="section__lead">Izdvajamo popularne destinacije. Za aktuelnu cenu i termine pošaljite upit.</p>
+      </div>
+      <FlightArc class="promo__arc" label="BEOGRAD" />
+    </div>
+
+    {regioni.length > 1 && (
+      <div class="promo__filter" role="group" aria-label="Filtriraj ponude po regionu" data-filter>
+        <button type="button" class="chip" aria-pressed="true" data-region="*">Sve</button>
+        {regioni.map((r) => <button type="button" class="chip" aria-pressed="false" data-region={r}>{r}</button>)}
+      </div>
+    )}
+
+    <ul class="promo__grid" role="list" data-grid>
+      {ponude.map((p, i) => {
+        const d = p.data;
+        return (
+          <li class="card" data-region={d.region} data-valid-to={iso(d.vaziDo)} data-reveal style={`--d:${i % 3}`}>
+            {d.slika ? (
+              <Picture class="card__img" src={d.slika} alt={`${d.grad}: ${d.kratakOpis}`} formats={['avif']} fallbackFormat="webp" widths={[400, 640, 800]} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" width={800} height={1000} fit="cover" loading="lazy" decoding="async" />
+            ) : (
+              <GlobeLines tone="sky" size={260} class="card__globe" />
+            )}
+            <div class:list={['card__body', !d.slika && 'card__body--text']}>
+              <p class="card__region">{d.region}</p>
+              <h3>{d.grad}</h3>
+              <p class="card__desc">{d.kratakOpis}</p>
+              <p class="card__meta tnum">
+                {d.cenaOd !== undefined && <span>Cena od {d.cenaOd} EUR</span>}
+                <span>Važi do <time datetime={iso(d.vaziDo)}>{datum(d.vaziDo)}</time></span>
+              </p>
+              <a class="card__cta" href="/#upit" data-dest={d.grad} data-inquiry-type="Avio karta">Upit za cenu <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="promo__empty" data-empty hidden={ponude.length > 0}>Trenutno nema aktuelnih ponuda. Pošaljite upit za bilo koju destinaciju, a mi vam vraćamo najbolju cenu.</p>
+  </div>
+</section>
+
+<style>
+  .promo__head { display: grid; gap: var(--space-8); align-items: end; margin-bottom: var(--space-8); }
+  .promo__head :global(.promo__arc) { width: 100%; max-width: 420px; height: auto; }
+  .promo__filter { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-8); }
+  .chip { min-height: 44px; padding: 0 var(--space-4); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--navy); transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast); }
+  .chip:hover { border-color: var(--sky); background: var(--surface); }
+  .chip[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+  .promo__grid { list-style: none; padding: 0; display: grid; gap: var(--space-6); grid-template-columns: 1fr; }
+  .card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; background: var(--navy); color: var(--white); display: flex; align-items: flex-end; }
+  .card[hidden] { display: none; }
+  .card :global(.card__img) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+  .card:hover :global(.card__img) { transform: scale(1.04); }
+  /* Scrim: samo na dnu, u --navy, koliko treba za čitljivost */
+  .card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(7 29 59 / 0.92) 0%, rgb(7 29 59 / 0.55) 42%, transparent 68%); }
+  .card__body { padding: var(--space-6); width: 100%; display: grid; gap: var(--space-1); }
+  .card__region { font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--orange); }
+  .card h3 { color: var(--white); font-size: var(--fs-xl); }
+  .card__desc { color: var(--on-dark-muted); font-size: var(--fs-sm); }
+  .card__meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: var(--space-2); font-size: var(--fs-xs); color: var(--on-dark-muted); }
+  .card__cta { margin-top: var(--space-3); justify-self: start; color: var(--white); font-weight: var(--fw-semibold); font-size: var(--fs-sm); text-decoration: none; border-bottom: 2px solid var(--orange); padding-bottom: 2px; min-height: 24px; }
+  .card__cta:hover { color: var(--orange); }
+  .card__cta span { display: inline-block; transition: transform var(--dur-base) var(--ease-out); }
+  .card__cta:hover span { transform: translateX(4px); }
+  .card__cta:focus-visible { outline-color: var(--white); }
+
+  /* Bez slike: čist tipografski prikaz (bela kartica sa linijama globusa) */
+  .card:has(.card__body--text) { background: var(--white); color: var(--ink); border: 1px solid var(--line); aspect-ratio: 4 / 5; }
+  .card:has(.card__body--text)::after { display: none; }
+  .card :global(.card__globe) { right: -80px; top: -80px; z-index: -1; }
+  .card__body--text h3 { color: var(--navy); font-size: var(--fs-2xl); }
+  .card__body--text .card__desc, .card__body--text .card__meta { color: var(--muted); }
+  .card__body--text .card__region { color: var(--blue); }
+  .card__body--text .card__cta { color: var(--navy); }
+  .card__body--text .card__cta:hover { color: var(--blue); }
+  .card__body--text .card__cta:focus-visible { outline-color: var(--blue); }
+
+  .promo__empty { padding: var(--space-12) 0; color: var(--muted); }
+  @media (min-width: 640px) { .promo__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) {
+    .promo__grid { grid-template-columns: repeat(3, 1fr); }
+    .promo__head { grid-template-columns: 1fr auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card :global(.card__img), .card:hover :global(.card__img) { transform: none; transition: none; } }
+</style>
+
+<script>
+  // Klijentsko filtriranje: (1) sakrij ponude kojima je prošao datum, (2) filter po regionu.
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  if (grid) {
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const cards = [...grid.querySelectorAll<HTMLElement>('.card')];
+    let region = '*';
+    const apply = () => {
+      let visible = 0;
+      for (const c of cards) {
+        const expired = (c.dataset.validTo ?? '9999') < today;
+        const hide = expired || (region !== '*' && c.dataset.region !== region);
+        c.hidden = hide;
+        if (!hide) visible++;
+      }
+      if (empty) empty.hidden = visible > 0;
+    };
+    document.querySelectorAll<HTMLButtonElement>('[data-filter] .chip').forEach((b) =>
+      b.addEventListener('click', () => {
+        region = b.dataset.region ?? '*';
+        document.querySelectorAll('[data-filter] .chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        apply();
+      })
+    );
+    apply();
+  }
+</script>
