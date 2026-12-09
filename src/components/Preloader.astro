@@ -56,7 +56,8 @@ import logo from '../assets/logo.png';
   .pl__dot { fill: var(--orange); opacity: 0; animation: pl-pop 0.4s var(--ease-out) 0.3s forwards; }
   .pl__dot--end { animation-delay: 1.25s; }
   .pl__plane { fill: var(--orange); }
-  .pl__logo { position: relative; width: 52%; clip-path: inset(0 100% 0 0); animation: pl-reveal 0.7s var(--ease-out) 0.85s forwards; }
+  /* Logo je taman, pa stoji na beloj pločici (odluka: opcija 1). Kad stigne svetli SVG, pločica može da otpadne. */
+  .pl__logo { position: relative; width: 58%; padding: 5% 6%; background: var(--white); border-radius: var(--radius-lg); clip-path: inset(0 100% 0 0); animation: pl-reveal 0.7s var(--ease-out) 0.85s forwards; }
   .pl__logo img { width: 100%; height: auto; }
   @keyframes pl-draw { to { stroke-dashoffset: 0; } }
   @keyframes pl-pop { to { opacity: 1; } }
