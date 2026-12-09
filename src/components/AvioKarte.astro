@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Photo from './Photo.astro';
 import GlobeLines from './GlobeLines.astro';
 import avio from '../assets/avio.webp';
@@ -24,7 +25,7 @@ const potkategorije = [
           <li>Pomoć oko promene i otkazivanja karata</li>
           <li>Jasna ponuda bez skrivenih troškova</li>
         </ul>
-        <a class="btn btn--navy" href="/#upit" data-inquiry-type="Avio karta">Zatraži ponudu</a>
+        <a class="btn btn--navy" href={u('#upit')} data-inquiry-type="Avio karta">Zatraži ponudu</a>
       </div>
       <Photo class="avio__photo" src={avio} alt="Putnici na aerodromu" sizes="(min-width: 1024px) 560px, 100vw" ratio="4 / 5" widths={[480, 720, 960, 1200]} />
     </div>

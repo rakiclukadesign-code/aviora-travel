@@ -1,6 +1,8 @@
 ---
+import { u } from '../lib/url';
 // Glavna forma za upit + proces u 3 koraka. Slanje: POST /api/upit (Cloudflare Pages Function).
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const preview = import.meta.env.PUBLIC_PREVIEW === '1';
 const koraci = ['Pošaljete upit', 'Dobijate ponudu', 'Potvrđujemo kartu'];
 ---
 <section class="section upit" id="upit" aria-labelledby="upit-title">
@@ -14,7 +16,7 @@ const koraci = ['Pošaljete upit', 'Dobijate ponudu', 'Potvrđujemo kartu'];
       </ol>
     </div>
 
-    <form class="form" id="inq" method="post" action="/api/upit" novalidate data-sitekey={siteKey} data-reveal style="--d:1">
+    <form class="form" id="inq" method="post" action={u('api/upit')} novalidate data-sitekey={siteKey} data-reveal style="--d:1">
       <!-- Honeypot: pravi korisnici ga ne vide ni ne popunjavaju -->
       <div class="hp" aria-hidden="true"><label>Ne popunjavajte<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
 
@@ -50,13 +52,14 @@ const koraci = ['Pošaljete upit', 'Dobijate ponudu', 'Potvrđujemo kartu'];
 
       <div class="consent">
         <input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent" />
-        <label for="f-consent">Saglasan/saglasna sam da Aviora Travel obradi moje podatke radi odgovora na upit, u skladu sa <a href="/politika-privatnosti">politikom privatnosti</a>.</label>
+        <label for="f-consent">Saglasan/saglasna sam da Aviora Travel obradi moje podatke radi odgovora na upit, u skladu sa <a href={u('politika-privatnosti')}>politikom privatnosti</a>.</label>
       </div>
       <p class="err" id="e-consent" role="alert"></p>
 
       {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light"></div>}
 
       <button class="btn btn--primary form__submit" type="submit"><span data-label>Pošalji upit</span></button>
+      {preview && <p class="status" data-state="error">Pregled sajta: slanje upita je ovde isključeno. Na pravom sajtu upit stiže na e-mail agencije.</p>}
       <p class="status" id="inq-status" role="status" aria-live="polite" hidden></p>
     </form>
   </div>

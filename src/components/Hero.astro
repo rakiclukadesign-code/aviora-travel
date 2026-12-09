@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 // Hero: fotografija preko celog bloka, blag navy scrim za čitljivost, tekst levo,
 // luk leta (SVG, iscrtava se) i brza pretraga. Pretraga ne šalje mejl: kasnije prebacuje vrednosti u glavnu formu.
 import { Picture } from 'astro:assets';
@@ -40,8 +41,8 @@ import hero from '../assets/hero.webp';
       <h1 id="hero-title" data-rise style="--i:1">Vaš sledeći let počinje <em>jednim upitom</em></h1>
       <p class="hero__lead" data-rise style="--i:2">Najpovoljnije avio karte za sve destinacije, redovne i low cost kompanije. Pošaljite upit, a naš tim vam vraća najbolju ponudu.</p>
       <div class="hero__cta" data-rise style="--i:3">
-        <a class="btn btn--primary" href="/#upit" data-open-inquiry>Pošalji upit</a>
-        <a class="btn btn--outline-light" href="/#promo">Promotivne ponude</a>
+        <a class="btn btn--primary" href={u('#upit')} data-open-inquiry>Pošalji upit</a>
+        <a class="btn btn--outline-light" href={u('#promo')}>Promotivne ponude</a>
       </div>
     </div>
 

@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Photo from './Photo.astro';
 import GlobeLines from './GlobeLines.astro';
 import putovanja from '../assets/putovanja.webp';
@@ -16,7 +17,7 @@ import putovanja from '../assets/putovanja.webp';
           <li>Medeni mesec i posebne prilike</li>
           <li>Smeštaj i transferi po izboru</li>
         </ul>
-        <a class="btn btn--primary" href="/#upit" data-inquiry-type="Individualno putovanje">Isplaniraj putovanje</a>
+        <a class="btn btn--primary" href={u('#upit')} data-inquiry-type="Individualno putovanje">Isplaniraj putovanje</a>
       </div>
     </div>
 
@@ -31,7 +32,7 @@ import putovanja from '../assets/putovanja.webp';
           <li>Osiguranje prtljaga i otkazivanja putovanja</li>
           <li>Paketi za pojedince i porodice</li>
         </ul>
-        <a class="btn btn--navy" href="/#upit" data-inquiry-type="Putno osiguranje">Zatraži osiguranje</a>
+        <a class="btn btn--navy" href={u('#upit')} data-inquiry-type="Putno osiguranje">Zatraži osiguranje</a>
       </div>
     </div>
   </div>

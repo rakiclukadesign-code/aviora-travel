@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 // Header: logo, navigacija sa padajućim menijem (Putovanja), dugme "Pošalji upit" uvek vidljivo.
 // Linkovi koriste /#sekcija da rade i sa podstranica (npr. /politika-privatnosti).
 import { Image } from 'astro:assets';
@@ -22,7 +23,7 @@ const nav = [
 ---
 <header class="site-header" id="top">
   <div class="container site-header__in">
-    <a class="brand" href="/" aria-label="Aviora Travel, početna">
+    <a class="brand" href={u('')} aria-label="Aviora Travel, početna">
       <Image src={logo} alt="Aviora Travel" width={130} height={111} loading="eager" />
     </a>
 
@@ -36,11 +37,11 @@ const nav = [
                   {item.label}<span class="chev" aria-hidden="true"></span>
                 </button>
                 <ul class="sub" id="sub-putovanja" role="list">
-                  {item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+                  {item.children.map((c) => <li><a href={u(c.href)}>{c.label}</a></li>)}
                 </ul>
               </>
             ) : (
-              <a class="nav__link" href={item.href}>{item.label}</a>
+              <a class="nav__link" href={u(item.href)}>{item.label}</a>
             )}
           </li>
         ))}
@@ -48,7 +49,7 @@ const nav = [
     </nav>
 
     <div class="site-header__actions">
-      <a class="btn btn--primary btn--sm" href="/#upit" data-open-inquiry>Pošalji upit</a>
+      <a class="btn btn--primary btn--sm" href={u('#upit')} data-open-inquiry>Pošalji upit</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="primary-nav" data-burger>
         <span class="sr-only">Meni</span><span class="burger__bars" aria-hidden="true"></span>
       </button>

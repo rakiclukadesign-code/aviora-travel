@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Politika privatnosti | Aviora Travel" description="Politika privatnosti Aviora Travel doo Beograd." preloader={false}>
@@ -13,7 +14,7 @@ import Base from '../layouts/Base.astro';
         <p><strong>Ovde ide tekst politike privatnosti.</strong></p>
         <p>Tekst dostavlja Aviora Travel doo. Do tada, za sva pitanja o obradi podataka možete nas kontaktirati na <a href="mailto:office@avioratravel.rs">office@avioratravel.rs</a>.</p>
       </div>
-      <p><a href="/">← Nazad na početnu</a></p>
+      <p><a href={u('')}>← Nazad na početnu</a></p>
     </div>
   </section>
 </Base>

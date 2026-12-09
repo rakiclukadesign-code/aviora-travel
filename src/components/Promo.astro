@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 // Promotivne ponude: kartice iz content collection "ponude". Ne prikazuju se ponude sa prikazi=false
 // niti one kojima je prošao datum "vaziDo" (filtrira se pri build-u I na klijentu, jer se sajt ne gradi svaki dan).
 import { getCollection } from 'astro:content';
@@ -53,7 +54,7 @@ const datum = (d: Date) => `${String(d.getUTCDate()).padStart(2, '0')}.${String(
                 {d.cenaOd !== undefined && <span>Cena od {d.cenaOd} EUR</span>}
                 <span>Važi do <time datetime={iso(d.vaziDo)}>{datum(d.vaziDo)}</time></span>
               </p>
-              <a class="card__cta" href="/#upit" data-dest={d.grad} data-inquiry-type="Avio karta">Upit za cenu <span aria-hidden="true">→</span></a>
+              <a class="card__cta" href={u('#upit')} data-dest={d.grad} data-inquiry-type="Avio karta">Upit za cenu <span aria-hidden="true">→</span></a>
             </div>
           </li>
         );

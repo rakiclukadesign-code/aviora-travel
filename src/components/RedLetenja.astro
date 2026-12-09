@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 // Red letenja: čista tipografija inspirisana tablama polazaka. Podaci iz src/data/red-letenja.json (CMS).
 import GlobeLines from './GlobeLines.astro';
 import data from '../data/red-letenja.json';
@@ -9,7 +10,7 @@ import data from '../data/red-letenja.json';
     <div class="letenja__copy" data-reveal>
       <h2 id="rl-title">Red letenja sa aerodroma Beograd</h2>
       <p class="letenja__lead">Zanima vas koje linije i koji dani odgovaraju vašem planu? Pošaljite nam destinaciju i okvirni termin, a mi ćemo vam poslati pregled dostupnih letova sa vremenima polaska i dolaska.</p>
-      <a class="btn btn--primary" href="/#upit" data-inquiry-type="Red letenja">Zatraži red letenja</a>
+      <a class="btn btn--primary" href={u('#upit')} data-inquiry-type="Red letenja">Zatraži red letenja</a>
     </div>
 
     <div class="board" data-reveal style="--d:1" role="table" aria-label="Red letenja sa aerodroma Beograd">

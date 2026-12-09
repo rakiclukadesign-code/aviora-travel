@@ -127,7 +127,7 @@ export function initInquiry() {
 
     submit.disabled = true; label.textContent = 'Šalje se…';
     try {
-      const res = await fetch('/api/upit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...values, turnstile: values['cf-turnstile-response'] ?? '' }) });
+      const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...values, turnstile: values['cf-turnstile-response'] ?? '' }) });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         setStatus('ok', 'Hvala! Vaš upit je primljen. Poslali smo vam potvrdu na e-mail, a naš savetnik će vas uskoro kontaktirati. Možete nas pozvati i na 011 400 86 22.');
