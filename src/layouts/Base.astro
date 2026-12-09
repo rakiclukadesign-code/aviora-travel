@@ -1,0 +1,83 @@
+---
+// Osnovni raspored stranice: <head>, SEO, schema.org, preloader, header, footer slot.
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import hero from '../assets/hero.webp';
+import Preloader from '../components/Preloader.astro';
+import Header from '../components/Header.astro';
+
+interface Props { title?: string; description?: string; preloader?: boolean; }
+const {
+  title = 'Aviora Travel | Avio karte, Beograd',
+  description = 'Najpovoljnije avio karte za sve destinacije, redovne i low cost kompanije. Pošaljite upit, a naš tim vam vraća najbolju ponudu.',
+  preloader = true,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site).href;
+
+// schema.org TravelAgency (podaci sa demo sajta)
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: 'Aviora Travel doo',
+  url: Astro.site?.href,
+  email: 'office@avioratravel.rs',
+  telephone: ['+381114008622', '+38162351355'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'TC City Passage, Obilićev venac 18, lok. 5.18',
+    postalCode: '11000',
+    addressLocality: 'Beograd',
+    addressRegion: 'Stari Grad',
+    addressCountry: 'RS',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 44.8125, longitude: 20.4612 },
+};
+---
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0B2D5B" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sr_RS" />
+    <meta property="og:site_name" content="Aviora Travel" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/fonts/noto-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/noto-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    {preloader && (
+      <script is:inline>
+        /* Preloader samo pri prvom ulasku u sesiji; bez JS-a ga nema. */
+        try { if (!sessionStorage.getItem('aviora-pre')) document.documentElement.classList.add('pre'); } catch (e) {}
+      </script>
+    )}
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+    {preloader && <Preloader />}
+    <Header />
+    <main id="sadrzaj">
+      <slot />
+    </main>
+  </body>
+</html>

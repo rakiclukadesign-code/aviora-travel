@@ -1,0 +1,112 @@
+---
+// Hero: fotografija preko celog bloka, blag navy scrim za čitljivost, tekst levo,
+// luk leta (SVG, iscrtava se) i brza pretraga. Pretraga ne šalje mejl: kasnije prebacuje vrednosti u glavnu formu.
+import { Picture } from 'astro:assets';
+import hero from '../assets/hero.webp';
+---
+<section class="hero on-dark" id="pocetna" aria-labelledby="hero-title">
+  <Picture
+    id="hero-img"
+    class="hero__img"
+    src={hero}
+    alt="Putnički avion iznad oblaka u zalasku sunca"
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={[640, 960, 1280, 1600, 1920]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <!-- Dekor: linije globusa i luk leta sa tačkama u narandžastoj -->
+  <svg class="hero__art" viewBox="0 0 640 420" fill="none" aria-hidden="true" focusable="false">
+    <g stroke="#fff" stroke-opacity=".3" stroke-width="1">
+      <circle cx="470" cy="330" r="250" />
+      <ellipse cx="470" cy="330" rx="90" ry="250" />
+      <ellipse cx="470" cy="330" rx="170" ry="250" />
+      <path d="M220 330H720M262 230H678M262 430H678M318 140H622" />
+    </g>
+    <path class="hero__arc" d="M70 372C190 170 390 120 586 196" pathLength="1" stroke="#F0A02A" stroke-width="2" stroke-linecap="round" />
+    <circle cx="70" cy="372" r="5" fill="#F0A02A" />
+    <circle class="hero__arc-end" cx="586" cy="196" r="5" fill="#F0A02A" />
+    <text x="84" y="396" fill="#fff" fill-opacity=".85" font-size="12" letter-spacing="1.2">BEOGRAD 44.8125° N, 20.4612° E</text>
+  </svg>
+
+  <div class="container hero__in">
+    <div class="hero__copy">
+      <p class="hero__eyebrow" data-rise style="--i:0">Aviora Travel · Beograd</p>
+      <h1 id="hero-title" data-rise style="--i:1">Vaš sledeći let počinje <em>jednim upitom</em></h1>
+      <p class="hero__lead" data-rise style="--i:2">Najpovoljnije avio karte za sve destinacije, redovne i low cost kompanije. Pošaljite upit, a naš tim vam vraća najbolju ponudu.</p>
+      <div class="hero__cta" data-rise style="--i:3">
+        <a class="btn btn--primary" href="/#upit" data-open-inquiry>Pošalji upit</a>
+        <a class="btn btn--outline-light" href="/#promo">Promotivne ponude</a>
+      </div>
+    </div>
+
+    <form class="quick" id="quick" data-rise style="--i:4" aria-label="Brza pretraga letova" novalidate>
+      <fieldset class="quick__type">
+        <legend class="sr-only">Vrsta karte</legend>
+        <label><input type="radio" name="type" value="U jednom pravcu" /><span>U jednom pravcu</span></label>
+        <label><input type="radio" name="type" value="Povratna karta" checked /><span>Povratna karta</span></label>
+      </fieldset>
+      <div class="quick__grid">
+        <label class="field"><span>Polazište</span><input name="from" placeholder="Beograd" autocomplete="off" /></label>
+        <label class="field"><span>Odredište</span><input name="to" placeholder="Grad ili aerodrom" autocomplete="off" /></label>
+        <label class="field"><span>Polazak</span><input type="date" name="d1" /></label>
+        <label class="field"><span>Povratak</span><input type="date" name="d2" /></label>
+        <button class="btn btn--primary quick__submit" type="submit">Pošalji upit</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); color: var(--white); min-height: calc(100dvh - var(--header-h)); display: flex; }
+  .hero :global(.hero__img) { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 78% 40%; }
+  /* Scrim: samo koliko treba za čitljivost belog teksta */
+  .hero__scrim { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, var(--scrim-strong) 0%, var(--scrim-soft) 55%, rgb(7 29 59 / 0.62) 100%); }
+  .hero__art { position: absolute; z-index: -1; right: -4%; bottom: 0; width: min(62vw, 760px); height: auto; display: none; }
+  .hero__arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s var(--ease-out) 0.6s forwards; }
+  .hero__arc-end { opacity: 0; animation: fadein 0.4s 2s forwards; }
+  html.pre:not(.pre-out) .hero__arc, html.pre:not(.pre-out) .hero__arc-end { animation-play-state: paused; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+
+  .hero__in { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-12); padding-block: var(--space-12) 0; }
+  .hero__copy { max-width: 780px; padding-top: var(--space-4); }
+  .hero__eyebrow { font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--orange); margin-bottom: var(--space-4); }
+  h1 { color: var(--white); font-size: var(--fs-display); max-width: 21ch; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--orange); }
+  .hero__lead { margin-top: var(--space-6); font-size: var(--fs-md); color: var(--on-dark-muted); max-width: 46ch; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+
+  /* Brza pretraga: bela traka usađena u dno hero-a */
+  .quick { background: var(--white); color: var(--ink); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: var(--space-6) var(--space-6) var(--space-8); box-shadow: var(--shadow-soft); }
+  .quick__type { display: inline-flex; border: 0; padding: var(--space-1); margin: 0 0 var(--space-4); background: var(--surface); border-radius: var(--radius-pill); }
+  .quick__type label { cursor: pointer; }
+  .quick__type input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .quick__type span { display: block; padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--muted); transition: background-color var(--dur-fast), color var(--dur-fast); }
+  .quick__type input:checked + span { background: var(--navy); color: var(--white); }
+  .quick__type input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .quick__grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+  .field { display: grid; gap: var(--space-1); font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--muted); letter-spacing: 0.02em; }
+  .field input { width: 100%; min-width: 0; min-height: 48px; padding: 0 var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: var(--fs-base); font-weight: var(--fw-medium); color: var(--ink); transition: border-color var(--dur-fast), background-color var(--dur-fast); }
+  .field input::placeholder { color: var(--muted); opacity: 1; }
+  .field input:hover { border-color: var(--sky); }
+  .field input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); background: var(--white); }
+  .quick__submit { width: 100%; margin-top: var(--space-1); }
+
+  @media (min-width: 640px) {
+    .quick__grid { grid-template-columns: 1fr 1fr; }
+    .quick__submit { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .hero__in { padding-top: var(--space-12); }
+    .hero__scrim { background: linear-gradient(90deg, var(--scrim-strong) 0%, rgb(11 45 91 / 0.55) 42%, transparent 78%); }
+    .hero__art { display: block; }
+    .quick__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
+    .quick__submit { grid-column: auto; width: auto; }
+  }
+</style>

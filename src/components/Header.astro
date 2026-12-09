@@ -1,0 +1,117 @@
+---
+// Header: logo, navigacija sa padajućim menijem (Putovanja), dugme "Pošalji upit" uvek vidljivo.
+// Linkovi koriste /#sekcija da rade i sa podstranica (npr. /politika-privatnosti).
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+
+const nav = [
+  { href: '/', label: 'Početna' },
+  { href: '/#avio-karte', label: 'Avio karte' },
+  { href: '/#low-cost', label: 'Low Cost letovi' },
+  {
+    label: 'Putovanja',
+    children: [
+      { href: '/#putovanja', label: 'Individualna putovanja' },
+      { href: '/#osiguranje', label: 'Putno osiguranje' },
+    ],
+  },
+  { href: '/#promo', label: 'Promotivne ponude' },
+  { href: '/#red-letenja', label: 'Red letenja' },
+  { href: '/#kontakt', label: 'Kontakt' },
+];
+---
+<header class="site-header" id="top">
+  <div class="container site-header__in">
+    <a class="brand" href="/" aria-label="Aviora Travel, početna">
+      <Image src={logo} alt="Aviora Travel" width={130} height={111} loading="eager" />
+    </a>
+
+    <nav class="nav" aria-label="Glavna navigacija" id="primary-nav" data-nav>
+      <ul class="nav__list" role="list">
+        {nav.map((item) => (
+          <li class:list={['nav__item', item.children && 'has-sub']}>
+            {item.children ? (
+              <>
+                <button class="nav__link nav__sub-btn" type="button" aria-expanded="false" aria-controls="sub-putovanja" data-sub-btn>
+                  {item.label}<span class="chev" aria-hidden="true"></span>
+                </button>
+                <ul class="sub" id="sub-putovanja" role="list">
+                  {item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+                </ul>
+              </>
+            ) : (
+              <a class="nav__link" href={item.href}>{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--primary btn--sm" href="/#upit" data-open-inquiry>Pošalji upit</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="primary-nav" data-burger>
+        <span class="sr-only">Meni</span><span class="burger__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: var(--z-header); background: var(--white); border-bottom: 1px solid var(--line-soft); }
+  .site-header__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); height: var(--header-h); }
+  .brand img { height: 58px; width: auto; }
+  .site-header__actions { display: flex; align-items: center; gap: var(--space-2); }
+
+  /* Mobilni meni: panel ispod headera */
+  .nav { position: absolute; inset: var(--header-h) 0 auto 0; background: var(--white); border-bottom: 1px solid var(--line); padding: var(--space-2) var(--gutter) var(--space-6); display: none; max-height: calc(100dvh - var(--header-h)); overflow-y: auto; }
+  .nav.is-open { display: block; }
+  .nav__list { list-style: none; padding: 0; display: flex; flex-direction: column; }
+  .nav__link { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 48px; padding: 0 var(--space-2); font-size: var(--fs-base); font-weight: var(--fw-semibold); color: var(--navy); text-decoration: none; background: none; border: 0; text-align: left; border-bottom: 1px solid var(--line-soft); }
+  .sub { list-style: none; padding: 0 0 0 var(--space-4); display: none; }
+  .has-sub.is-open .sub { display: block; }
+  .sub a { display: flex; align-items: center; min-height: 44px; padding: 0 var(--space-2); color: var(--ink); text-decoration: none; font-weight: var(--fw-medium); }
+  .chev { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform var(--dur-fast); }
+  .has-sub.is-open .chev { transform: translateY(1px) rotate(-135deg); }
+
+  .burger { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; border-radius: var(--radius-sm); }
+  .burger__bars, .burger__bars::before, .burger__bars::after { display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-fast); }
+  .burger__bars { position: relative; }
+  .burger__bars::before, .burger__bars::after { content: ''; position: absolute; left: 0; }
+  .burger__bars::before { top: -7px; } .burger__bars::after { top: 7px; }
+  .burger[aria-expanded='true'] .burger__bars { background: transparent; }
+  .burger[aria-expanded='true'] .burger__bars::before { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded='true'] .burger__bars::after { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Desktop: sve u jednom redu */
+  @media (min-width: 1140px) {
+    .burger { display: none; }
+    .nav { position: static; display: block; border: 0; padding: 0; max-height: none; overflow: visible; }
+    .nav__list { flex-direction: row; align-items: center; gap: var(--space-1); }
+    .nav__item { position: relative; }
+    .nav__link { width: auto; min-height: 44px; padding: 0 var(--space-3); border: 0; font-size: var(--fs-sm); border-radius: var(--radius-pill); position: relative; transition: color var(--dur-fast); }
+    .nav__link::after { content: ''; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 8px; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
+    .nav__link:hover { color: var(--blue); }
+    .nav__link:hover::after, .has-sub.is-open > .nav__link::after { transform: scaleX(1); }
+    .sub { position: absolute; top: 100%; left: 0; min-width: 240px; padding: var(--space-2); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow-soft); display: block; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--dur-fast), transform var(--dur-base) var(--ease-out), visibility var(--dur-fast); z-index: var(--z-dropdown); }
+    .has-sub:hover .sub, .has-sub:focus-within .sub, .has-sub.is-open .sub { opacity: 1; visibility: visible; transform: none; }
+    .sub a { padding: 0 var(--space-3); border-radius: var(--space-2); }
+    .sub a:hover { background: var(--surface); color: var(--blue); }
+  }
+</style>
+
+<script>
+  // Meni: burger (mobilni) i padajući "Putovanja" (klik, tastatura, Esc).
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const subBtn = document.querySelector<HTMLButtonElement>('[data-sub-btn]');
+  const subItem = subBtn?.closest('.has-sub');
+
+  const setBurger = (open: boolean) => { nav?.classList.toggle('is-open', open); burger?.setAttribute('aria-expanded', String(open)); };
+  const setSub = (open: boolean) => { subItem?.classList.toggle('is-open', open); subBtn?.setAttribute('aria-expanded', String(open)); };
+
+  burger?.addEventListener('click', () => setBurger(burger.getAttribute('aria-expanded') !== 'true'));
+  subBtn?.addEventListener('click', () => setSub(subBtn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setSub(false); setBurger(false); } });
+  document.addEventListener('click', (e) => { if (subItem && !subItem.contains(e.target as Node)) setSub(false); });
+  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { setBurger(false); setSub(false); }));
+</script>
