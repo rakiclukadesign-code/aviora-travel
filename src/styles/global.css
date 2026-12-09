@@ -80,7 +80,7 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .btn--outline-light { color: var(--white); border-color: rgb(255 255 255 / 0.7); }
 .btn--outline-light:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
 /* Mobilni: dugmad u sadržaju su preko cele širine kolone (sva iste dužine) */
-@media (max-width: 639px) { .btn { width: min(100%, 264px); } }
+@media (max-width: 639px) { .btn { width: min(100%, 240px); } }
 
 /* Ulazak elemenata (fade + translate). Mirovanje za reduced motion. */
 @keyframes rise { from { opacity: 0; transform: translateY(var(--space-6)); } to { opacity: 1; transform: none; } }

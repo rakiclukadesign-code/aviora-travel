@@ -70,7 +70,7 @@
   --container: 1240px;
   --gutter: var(--space-6);
   --header-h: 72px;
-  --btn-w: 232px;        /* ista širina svih dugmadi */
+  --btn-w: 196px;        /* ista širina svih dugmadi */
 
   /* ---- Kretanje ---- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
