@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Politika privatnosti | Aviora Travel" description="Politika privatnosti Aviora Travel doo Beograd." preloader={false}>
+  <section class="section page">
+    <div class="container page__in">
+      <h1>Politika privatnosti</h1>
+      <!-- ============================================================
+           TEKST POLITIKE PRIVATNOSTI DOSTAVLJA KLIJENT.
+           Zameniti ceo blok ispod (.placeholder) tekstom kad stigne.
+           ============================================================ -->
+      <div class="placeholder">
+        <p><strong>Ovde ide tekst politike privatnosti.</strong></p>
+        <p>Tekst dostavlja Aviora Travel doo. Do tada, za sva pitanja o obradi podataka možete nas kontaktirati na <a href="mailto:office@avioratravel.rs">office@avioratravel.rs</a>.</p>
+      </div>
+      <p><a href="/">← Nazad na početnu</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page__in { max-width: 760px; display: grid; gap: var(--space-8); }
+  h1 { font-size: var(--fs-2xl); }
+  .placeholder { padding: var(--space-8); border: 2px dashed var(--sky); border-radius: var(--radius-lg); display: grid; gap: var(--space-3); }
+</style>

@@ -1,0 +1,38 @@
+---
+import FlightArc from './FlightArc.astro';
+---
+<section class="section kontakt" id="kontakt" aria-labelledby="kontakt-title">
+  <div class="container kontakt__grid">
+    <div data-reveal>
+      <h2 id="kontakt-title">Posetite nas ili nas pozovite</h2>
+      <FlightArc class="kontakt__arc" label="BEOGRAD 44.8125° N, 20.4612° E" />
+    </div>
+    <dl class="kontakt__list" data-reveal style="--d:1">
+      <div>
+        <dt>Adresa</dt>
+        <dd>TC City Passage<br />Obilićev venac 18, lok. 5.18<br />11000 Beograd, Stari Grad</dd>
+      </div>
+      <div>
+        <dt>Telefon</dt>
+        <dd class="tnum"><a href="tel:+381114008622">011 400 86 22</a><br /><a href="tel:+38162351355">062 35 13 55</a></dd>
+      </div>
+      <div>
+        <dt>E-mail</dt>
+        <dd><a href="mailto:office@avioratravel.rs">office@avioratravel.rs</a></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .kontakt { border-top: 1px solid var(--line-soft); }
+  .kontakt__grid { display: grid; gap: var(--space-12); align-items: start; }
+  .kontakt :global(.kontakt__arc) { width: 100%; max-width: 440px; height: auto; margin-top: var(--space-8); overflow: visible; }
+  .kontakt__list { display: grid; gap: var(--space-8); }
+  .kontakt__list > div { padding-top: var(--space-4); border-top: 2px solid var(--navy); }
+  dt { font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--muted); }
+  dd { margin: var(--space-2) 0 0; font-size: var(--fs-lg); font-weight: var(--fw-semibold); color: var(--navy); line-height: var(--lh-snug); }
+  dd a { color: var(--navy); text-decoration: none; background: linear-gradient(var(--orange), var(--orange)) 0 100% / 0 2px no-repeat; transition: background-size var(--dur-base) var(--ease-out), color var(--dur-fast); }
+  dd a:hover { color: var(--blue); background-size: 100% 2px; }
+  @media (min-width: 1024px) { .kontakt__grid { grid-template-columns: 1fr 1fr; gap: var(--space-24); } }
+</style>

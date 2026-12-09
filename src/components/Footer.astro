@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+const godina = new Date().getFullYear(); // automatska godina (osvežava se pri svakom build-u)
+---
+<footer class="footer on-dark">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="footer__logo" href="/" aria-label="Aviora Travel, početna"><Image src={logo} alt="Aviora Travel" width={160} height={137} loading="lazy" /></a>
+      <p class="footer__geo tnum">Beograd 44.8125° N, 20.4612° E</p>
+    </div>
+    <div class="footer__col">
+      <p class="footer__firm">Aviora Travel doo Beograd</p>
+      <p>Matični broj: 22341855</p>
+      <p>PIB: 116046821</p>
+      <p>Šifra delatnosti: 7911</p>
+    </div>
+    <div class="footer__col">
+      <p class="footer__firm">Kontakt</p>
+      <p>TC City Passage, Obilićev venac 18, lok. 5.18, 11000 Beograd</p>
+      <p class="tnum"><a href="tel:+381114008622">011 400 86 22</a> · <a href="tel:+38162351355">062 35 13 55</a></p>
+      <p><a href="mailto:office@avioratravel.rs">office@avioratravel.rs</a></p>
+    </div>
+  </div>
+  <div class="container footer__bar">
+    <p>© {godina} Aviora Travel. Sva prava zadržana.</p>
+    <a href="/politika-privatnosti">Politika privatnosti</a>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--navy-deep); color: var(--on-dark-muted); padding-top: var(--space-16); font-size: var(--fs-sm); }
+  .footer a { color: var(--white); text-decoration-color: var(--orange); }
+  .footer a:hover { color: var(--orange); }
+  .footer__grid { display: grid; gap: var(--space-12); padding-bottom: var(--space-12); }
+  .footer__col { display: grid; gap: var(--space-1); align-content: start; }
+  .footer__firm { color: var(--white); font-weight: var(--fw-semibold); font-size: var(--fs-base); margin-bottom: var(--space-2); }
+  /* Logo je taman, pa stoji na beloj pločici (isto kao u preloaderu) */
+  .footer__logo { display: inline-block; background: var(--white); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); }
+  .footer__logo img { width: 88px; height: auto; }
+  .footer__geo { margin-top: var(--space-4); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+  .footer__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-6); border-top: 1px solid var(--on-dark-line); }
+  @media (min-width: 768px) { .footer__grid { grid-template-columns: 1fr 1fr 1.4fr; } }
+</style>

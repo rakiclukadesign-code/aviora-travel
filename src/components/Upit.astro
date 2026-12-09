@@ -1,0 +1,101 @@
+---
+// Glavna forma za upit + proces u 3 koraka. Slanje: POST /api/upit (Cloudflare Pages Function).
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const koraci = ['Pošaljete upit', 'Dobijate ponudu', 'Potvrđujemo kartu'];
+---
+<section class="section upit" id="upit" aria-labelledby="upit-title">
+  <div class="container upit__grid">
+    <div class="upit__intro" data-reveal>
+      <p class="eyebrow">Upit</p>
+      <h2 id="upit-title">Pošaljite upit, mi radimo ostalo</h2>
+      <p class="section__lead">Kupovina se ne obavlja online. Popunite formu, a naš savetnik vas kontaktira sa ponudom prilagođenom vašem putovanju.</p>
+      <ol class="steps" role="list">
+        {koraci.map((k, i) => <li><span class="steps__n tnum" aria-hidden="true">{i + 1}</span>{k}</li>)}
+      </ol>
+    </div>
+
+    <form class="form" id="inq" method="post" action="/api/upit" novalidate data-sitekey={siteKey} data-reveal style="--d:1">
+      <!-- Honeypot: pravi korisnici ga ne vide ni ne popunjavaju -->
+      <div class="hp" aria-hidden="true"><label>Ne popunjavajte<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+      <div class="form__row">
+        <div class="field"><label for="f-name">Ime i prezime</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" maxlength="80" /><p class="err" id="e-name" role="alert"></p></div>
+        <div class="field"><label for="f-phone">Telefon</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="e-phone" maxlength="30" /><p class="err" id="e-phone" role="alert"></p></div>
+      </div>
+      <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" maxlength="120" /><p class="err" id="e-email" role="alert"></p></div>
+      <div class="field">
+        <label for="f-type">Vrsta upita</label>
+        <select id="f-type" name="type" required aria-describedby="e-type">
+          <option>Avio karta</option><option>Low cost let</option><option>Individualno putovanje</option><option>Putno osiguranje</option><option>Red letenja</option><option>Ostalo</option>
+        </select>
+        <p class="err" id="e-type" role="alert"></p>
+      </div>
+      <div class="form__row">
+        <div class="field"><label for="f-from">Polazak iz</label><input id="f-from" name="from" placeholder="Beograd" aria-describedby="e-from" maxlength="60" /><p class="err" id="e-from" role="alert"></p></div>
+        <div class="field"><label for="f-to">Odredište</label><input id="f-to" name="to" aria-describedby="e-to" maxlength="60" /><p class="err" id="e-to" role="alert"></p></div>
+      </div>
+      <div class="form__row">
+        <div class="field"><label for="f-d1">Datum polaska</label><input id="f-d1" name="d1" type="date" aria-describedby="e-d1" /><p class="err" id="e-d1" role="alert"></p></div>
+        <div class="field"><label for="f-d2">Datum povratka</label><input id="f-d2" name="d2" type="date" aria-describedby="e-d2" /><p class="err" id="e-d2" role="alert"></p></div>
+      </div>
+      <div class="form__row">
+        <div class="field"><label for="f-pax">Broj putnika</label><input id="f-pax" name="pax" type="number" min="1" max="99" value="1" required aria-describedby="e-pax" /><p class="err" id="e-pax" role="alert"></p></div>
+        <div class="field">
+          <label for="f-cls">Klasa</label>
+          <select id="f-cls" name="cls" aria-describedby="e-cls"><option>Ekonomska</option><option>Premium ekonomska</option><option>Biznis</option></select>
+          <p class="err" id="e-cls" role="alert"></p>
+        </div>
+      </div>
+      <div class="field"><label for="f-msg">Poruka</label><textarea id="f-msg" name="msg" rows="4" maxlength="2000" placeholder="Dodatne želje, fleksibilnost datuma, prtljag..." aria-describedby="e-msg"></textarea><p class="err" id="e-msg" role="alert"></p></div>
+
+      <div class="consent">
+        <input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent" />
+        <label for="f-consent">Saglasan/saglasna sam da Aviora Travel obradi moje podatke radi odgovora na upit, u skladu sa <a href="/politika-privatnosti">politikom privatnosti</a>.</label>
+      </div>
+      <p class="err" id="e-consent" role="alert"></p>
+
+      {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light"></div>}
+
+      <button class="btn btn--primary form__submit" type="submit"><span data-label>Pošalji upit</span></button>
+      <p class="status" id="inq-status" role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .upit__grid { display: grid; gap: var(--space-12); align-items: start; }
+  .upit__intro { max-width: 520px; }
+  .steps { list-style: none; padding: 0; margin: var(--space-12) 0 0; display: grid; gap: 0; position: relative; }
+  .steps li { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) 0; font-weight: var(--fw-semibold); color: var(--navy); font-size: var(--fs-md); border-top: 1px solid var(--line); }
+  .steps__n { font-size: var(--fs-xl); font-weight: var(--fw-heading); color: var(--blue); width: var(--space-8); letter-spacing: var(--ls-heading); }
+
+  .form { display: grid; gap: var(--space-4); padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow-soft); }
+  .form__row { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+  .field { display: grid; gap: var(--space-1); align-content: start; }
+  .field label { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--navy); }
+  .field input, .field select, .field textarea { width: 100%; min-width: 0; min-height: 48px; padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: var(--fs-base); color: var(--ink); transition: border-color var(--dur-fast), background-color var(--dur-fast); }
+  .field textarea { resize: vertical; min-height: 120px; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: 1; }
+  .field input:hover, .field select:hover, .field textarea:hover { border-color: var(--sky); }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); background: var(--white); }
+  .field [aria-invalid='true'] { border-color: #B42318; background: var(--white); }
+  .err { color: #B42318; font-size: var(--fs-sm); font-weight: var(--fw-medium); min-height: 0; }
+  .err:empty { display: none; }
+  .consent { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; font-size: var(--fs-sm); color: var(--muted); }
+  .consent input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--navy); }
+  .consent a { color: var(--blue); }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .form__submit { width: 100%; min-height: 52px; }
+  .form__submit[disabled] { opacity: 0.7; cursor: progress; }
+  .status { padding: var(--space-4); border-radius: var(--radius-sm); font-weight: var(--fw-medium); }
+  .status[data-state='ok'] { background: var(--surface); color: var(--navy); border: 1px solid var(--sky); }
+  .status[data-state='error'] { background: var(--white); color: #B42318; border: 1px solid #B42318; }
+
+  @media (min-width: 640px) { .form__row { grid-template-columns: 1fr 1fr; } .form { padding: var(--space-8); } }
+  @media (min-width: 1024px) { .upit__grid { grid-template-columns: 0.8fr 1.2fr; gap: var(--space-24); } .upit__intro { position: sticky; top: calc(var(--header-h) + var(--space-8)); } }
+</style>
+
+<script>
+  import { initInquiry } from '../scripts/inquiry';
+  initInquiry();
+</script>
