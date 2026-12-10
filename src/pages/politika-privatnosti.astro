@@ -2,25 +2,78 @@
 import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Politika privatnosti | Aviora Travel" description="Politika privatnosti Aviora Travel doo Beograd." preloader={false}>
+<Base title="Politika privatnosti | Aviora Travel" description="Kako Aviora Travel doo Beograd obrađuje podatke o ličnosti poslate preko sajta." preloader={false}>
   <section class="section page">
     <div class="container page__in">
       <h1>Politika privatnosti</h1>
-      <!-- ============================================================
-           TEKST POLITIKE PRIVATNOSTI DOSTAVLJA KLIJENT.
-           Zameniti ceo blok ispod (.placeholder) tekstom kad stigne.
-           ============================================================ -->
-      <div class="placeholder">
-        <p><strong>Ovde ide tekst politike privatnosti.</strong></p>
-        <p>Tekst dostavlja Aviora Travel doo. Do tada, za sva pitanja o obradi podataka možete nas kontaktirati na <a href="mailto:office@avioratravel.rs">office@avioratravel.rs</a>.</p>
-      </div>
+
+      <!-- NACRT: obrisati ovaj blok tek kada klijent ili pravnik potvrdi tekst (posebno rokove čuvanja). -->
+      <p class="draft"><strong>Nacrt.</strong> Tekst još nije potvrđen od strane Aviora Travel doo.</p>
+
+      <p>Ova politika objašnjava koje podatke o ličnosti prikupljamo preko ovog sajta, zašto, koliko ih čuvamo i koja prava imate. Podatke obrađujemo u skladu sa Zakonom o zaštiti podataka o ličnosti Republike Srbije („Službeni glasnik RS“, br. 87/2018).</p>
+
+      <h2>1. Ko obrađuje podatke</h2>
+      <p>Rukovalac podacima je <strong>Aviora Travel doo Beograd</strong>, TC City Passage, Obilićev venac 18, lok. 5.18, Beograd (MB 22341855, PIB 116046821).</p>
+      <p>Za sva pitanja o podacima pišite na <a href="mailto:office@avioratravel.rs">office@avioratravel.rs</a> ili pozovite 011 400 86 22.</p>
+
+      <h2>2. Koje podatke prikupljamo</h2>
+      <p>Kada pošaljete upit preko forme:</p>
+      <ul>
+        <li>ime i prezime, broj telefona i e-mail adresu;</li>
+        <li>vrstu upita, mesto polaska, odredište, datume, broj putnika i klasu;</li>
+        <li>sve što sami upišete u polje za poruku.</li>
+      </ul>
+      <p>U poruku nemojte upisivati osetljive podatke (na primer podatke o zdravlju), brojeve ličnih dokumenata niti podatke o platnim karticama. Na sajtu se ništa ne plaća.</p>
+      <p>Pri posetama sajtu i slanju forme tehnički se obrađuju i IP adresa i podaci o pregledaču, radi bezbednosti i zaštite od zloupotreba.</p>
+
+      <h2>3. Zašto ih obrađujemo i po kom osnovu</h2>
+      <ul>
+        <li><strong>Odgovor na upit i priprema ponude:</strong> na osnovu vašeg pristanka i radnji koje na vaš zahtev preduzimamo pre zaključenja ugovora.</li>
+        <li><strong>Rezervacija i izvršenje usluge</strong>, ako ponudu prihvatite: radi izvršenja ugovora i ispunjenja zakonskih obaveza (na primer računovodstvenih).</li>
+        <li><strong>Zaštita sajta i forme od zloupotreba:</strong> na osnovu našeg legitimnog interesa.</li>
+      </ul>
+      <p>Podatke ne koristimo za marketinške poruke bez vašeg posebnog pristanka, ne prodajemo ih i ne donosimo automatizovane odluke o vama.</p>
+      <p>Davanje podataka je dobrovoljno, ali bez obaveznih polja ne možemo da odgovorimo na upit.</p>
+
+      <h2>4. Kome se podaci prosleđuju</h2>
+      <ul>
+        <li>pružaocima tehničkih usluga: Cloudflare (hosting sajta i zaštita forme putem alata Turnstile), Resend (slanje e-mail poruka sa forme) i pružaocu naše e-mail usluge;</li>
+        <li>avio-kompanijama, osiguravajućim društvima, smeštajnim objektima i drugim partnerima, samo onoliko koliko je potrebno za rezervaciju koju ste zatražili;</li>
+        <li>državnim organima, kada nas na to obavezuje zakon.</li>
+      </ul>
+      <p>Neki od ovih primalaca obrađuju podatke van Republike Srbije, uključujući Sjedinjene Američke Države. Takav prenos vršimo samo uz uslove i mere zaštite koje propisuje zakon.</p>
+
+      <h2>5. Koliko dugo čuvamo podatke</h2>
+      <ul>
+        <li>Upite po kojima nije zaključen ugovor čuvamo najduže <strong>12 meseci</strong> od poslednje komunikacije.</li>
+        <li>Podatke o zaključenim poslovima čuvamo u rokovima koje propisuju računovodstveni i poreski propisi.</li>
+      </ul>
+
+      <h2>6. Kolačići i slična tehnologija</h2>
+      <p>Sajt ne koristi kolačiće za analitiku ni oglašavanje. U memoriji vašeg pregledača (sessionStorage) pamti se samo da je uvodna animacija već prikazana i to se briše kada zatvorite karticu. Alat Cloudflare Turnstile, koji proverava da formu ne šalje robot, učitava se uz formu i može koristiti neophodne tehničke podatke o uređaju.</p>
+
+      <h2>7. Vaša prava</h2>
+      <p>Imate pravo da tražite pristup svojim podacima, njihovu ispravku, dopunu ili brisanje, ograničenje obrade i prenos podataka, kao i da uložite prigovor na obradu. Pristanak možete opozvati u svakom trenutku, što ne utiče na zakonitost obrade pre opoziva.</p>
+      <p>Zahtev pošaljite na <a href="mailto:office@avioratravel.rs">office@avioratravel.rs</a>. Odgovaramo najkasnije u roku od 30 dana, uz mogućnost produženja u slučajevima koje propisuje zakon.</p>
+      <p>Ako smatrate da se vaši podaci obrađuju suprotno zakonu, možete podneti pritužbu <a href="https://www.poverenik.rs" rel="noopener">Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti</a>.</p>
+
+      <h2>8. Deca</h2>
+      <p>Za osobe mlađe od 15 godina upit treba da pošalje roditelj ili drugi zakonski zastupnik.</p>
+
+      <h2>9. Izmene</h2>
+      <p>Politiku možemo menjati. Važeća verzija je uvek objavljena na ovoj stranici.</p>
+      <p>Poslednja izmena: 10.12.2026.</p>
+
       <p><a href={u('')}>← Nazad na početnu</a></p>
     </div>
   </section>
 </Base>
 
 <style>
-  .page__in { max-width: 760px; display: grid; gap: var(--space-8); }
+  .page__in { max-width: 760px; display: grid; gap: var(--space-4); }
   h1 { font-size: var(--fs-2xl); }
-  .placeholder { padding: var(--space-8); border: 2px dashed var(--sky); border-radius: var(--radius-lg); display: grid; gap: var(--space-3); }
+  .page__in h2 { font-size: 1.25rem; line-height: 1.3; color: var(--navy); margin-top: var(--space-6); }
+  ul { display: grid; gap: var(--space-2); padding-left: var(--space-6); list-style: disc; }
+  a { overflow-wrap: anywhere; text-decoration: underline; }
+  .draft { padding: var(--space-4) var(--space-6); border: 2px dashed var(--sky); border-radius: var(--radius-sm); }
 </style>
