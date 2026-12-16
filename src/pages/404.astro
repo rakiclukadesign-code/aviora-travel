@@ -1,0 +1,27 @@
+---
+import { u } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import GlobeLines from '../components/GlobeLines.astro';
+---
+<Base title="Stranica nije pronađena | Aviora Travel" description="Stranica koju tražite ne postoji." preloader={false} noindex>
+  <section class="section nf">
+    <GlobeLines tone="sky" size={520} side="r" style="top:50%;translate:0 -50%" />
+    <div class="container nf__in">
+      <p class="eyebrow">Greška 404</p>
+      <h1>Ova stranica nije pronađena</h1>
+      <p class="nf__lead">Link je možda pogrešan ili je stranica premeštena. Vratite se na početnu ili nam pošaljite upit, rado ćemo vam pomoći.</p>
+      <div class="nf__cta">
+        <a class="btn btn--primary" href={u('')}>Na početnu</a>
+        <a class="btn btn--navy" href={u('#upit')}>Pošalji upit</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 60dvh; display: grid; align-items: center; }
+  .nf__in { display: grid; gap: var(--space-4); justify-items: start; }
+  h1 { font-size: var(--fs-2xl); max-width: 14ch; }
+  .nf__lead { max-width: 52ch; color: var(--muted); }
+  .nf__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+</style>

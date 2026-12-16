@@ -9,15 +9,16 @@ import Preloader from '../components/Preloader.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { title?: string; description?: string; preloader?: boolean; }
+interface Props { title?: string; description?: string; preloader?: boolean; noindex?: boolean; }
 const {
   title = 'Aviora Travel | Avio karte, Beograd',
   description = 'Najpovoljnije avio karte za sve destinacije, redovne i low cost kompanije. Pošaljite upit, a naš tim vam vraća najbolju ponudu.',
   preloader = true,
+  noindex: pageNoindex = false,
 } = Astro.props;
 
 const preview = import.meta.env.PUBLIC_PREVIEW === '1';
-const noindex = preview || import.meta.env.PUBLIC_NOINDEX === '1';
+const noindex = pageNoindex || preview || import.meta.env.PUBLIC_NOINDEX === '1';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site).href;
