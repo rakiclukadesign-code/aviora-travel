@@ -1,7 +1,7 @@
 ---
 import { u } from '../lib/url';
 // Hero: fotografija preko celog bloka, blag navy scrim za čitljivost, tekst levo,
-// luk leta (SVG, iscrtava se) i brza pretraga. Pretraga ne šalje mejl: kasnije prebacuje vrednosti u glavnu formu.
+// animirani oblaci, luk i zvezdice. Jedan jasan poziv na akciju: upit.
 import { Picture } from 'astro:assets';
 import hero from '../assets/hero.webp';
 ---
@@ -44,21 +44,6 @@ import hero from '../assets/hero.webp';
         <a class="btn btn--outline-light" href={u('#promo')}>Promotivne ponude</a>
       </div>
     </div>
-
-    <form class="quick" id="quick" data-rise style="--i:4" aria-label="Brza pretraga letova" novalidate>
-      <fieldset class="quick__type">
-        <legend class="sr-only">Vrsta karte</legend>
-        <label><input type="radio" name="type" value="U jednom pravcu" /><span>U jednom pravcu</span></label>
-        <label><input type="radio" name="type" value="Povratna karta" checked /><span>Povratna karta</span></label>
-      </fieldset>
-      <div class="quick__grid">
-        <label class="field"><span>Polazište</span><input name="from" placeholder="Beograd" autocomplete="off" /></label>
-        <label class="field"><span>Odredište</span><input name="to" placeholder="Grad ili aerodrom" autocomplete="off" /></label>
-        <label class="field"><span>Polazak</span><input type="date" name="d1" /></label>
-        <label class="field"><span>Povratak</span><input type="date" name="d2" /></label>
-        <button class="btn btn--primary quick__submit" type="submit">Pošalji upit</button>
-      </div>
-    </form>
   </div>
 </section>
 
@@ -89,45 +74,19 @@ import hero from '../assets/hero.webp';
   h1 em { background: linear-gradient(90deg, var(--orange), #ffd9a0, var(--orange)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 5s linear infinite; }
   @media (prefers-reduced-motion: reduce) { .hero__bg :global(.hero__img), .cloud, .swoosh path, .dot, h1 em { animation: none; } .swoosh path { stroke-dashoffset: 0; } .dot { opacity: 0.6; } h1 em { color: var(--orange); background: none; } }
 
-  .hero__in { display: flex; flex-direction: column; gap: var(--space-8); padding-block: var(--space-12) 0; }
-  .hero__copy { max-width: 780px; padding-top: var(--space-4); }
+  .hero__in { display: flex; flex-direction: column; justify-content: center; padding-block: var(--space-16); }
+  .hero__copy { max-width: 780px; }
   .hero__eyebrow { font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--orange); margin-bottom: var(--space-4); }
   h1 { color: var(--white); font-size: var(--fs-display); max-width: 21ch; text-wrap: balance; }
   h1 em { font-style: normal; }
   .hero__lead { margin-top: var(--space-6); font-size: var(--fs-md); color: var(--on-dark-muted); max-width: 46ch; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
 
-  /* Brza pretraga: bela traka usađena u dno hero-a */
-  .quick { background: var(--white); color: var(--ink); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: var(--space-6) var(--space-6) var(--space-8); box-shadow: var(--shadow-soft); }
-  .quick__type { display: grid; grid-template-columns: 1fr 1fr; border: 0; padding: var(--space-1); margin: 0 0 var(--space-4); background: var(--surface); border-radius: var(--radius-pill); }
-  .quick__type label { cursor: pointer; }
-  .quick__type input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .quick__type span { display: block; text-align: center; white-space: nowrap; min-height: 44px; line-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-pill); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--muted); transition: background-color var(--dur-fast), color var(--dur-fast); }
-  .quick__type input:checked + span { background: var(--navy); color: var(--white); }
-  .quick__type input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .field input[type='date'] { -webkit-appearance: none; appearance: none; display: block; text-align: left; }
-  .quick__grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
-  .field { display: grid; gap: var(--space-1); font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--muted); letter-spacing: 0.02em; }
-  .field input { width: 100%; min-width: 0; min-height: 48px; padding: 0 var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: var(--fs-base); font-weight: var(--fw-medium); color: var(--ink); transition: border-color var(--dur-fast), background-color var(--dur-fast); }
-  .field input::placeholder { color: var(--muted); opacity: 1; }
-  .field input:hover { border-color: var(--sky); }
-  .field input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); background: var(--white); }
-  .quick__submit { margin-top: var(--space-1); }
-
-  @media (max-width: 359px) { .quick { padding-inline: var(--space-4); } .quick__type span { font-size: var(--fs-xs); padding: 0 var(--space-2); } }
-  @media (min-width: 640px) {
-    .quick__type { display: inline-grid; grid-template-columns: auto auto; }
-    .quick__grid { grid-template-columns: 1fr 1fr; }
-    .quick__submit { grid-column: 1 / -1; justify-self: start; }
-  }
   @media (min-width: 1024px) {
-    /* Desktop: hero ima visinu ekrana; višak prostora ide iznad naslova, a forma ostaje odmah ispod dugmadi */
-    .hero { min-height: clamp(660px, calc(100dvh - var(--header-h) - 32px), 840px); }
-    .hero__in { padding-top: var(--space-16); gap: var(--space-12); }
-    .hero__copy { margin-top: auto; margin-bottom: var(--space-8); }
+    /* Desktop: hero skoro cele visine ekrana, sadržaj vertikalno na sredini */
+    .hero { min-height: clamp(600px, calc(100dvh - var(--header-h) - 48px), 760px); }
+    .hero__in { padding-block: var(--space-24); }
     .hero__scrim { background: linear-gradient(90deg, var(--scrim-strong) 0%, rgb(11 45 91 / 0.55) 42%, transparent 78%); }
-      .quick__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) var(--btn-w); align-items: end; }
-    .quick__submit { grid-column: auto; justify-self: stretch; width: var(--btn-w); }
   }
 </style>
 

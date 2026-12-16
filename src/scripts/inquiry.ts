@@ -63,29 +63,6 @@ export function initInquiry() {
     io.observe(form);
   }
 
-  // --- Brza pretraga (hero): ne šalje mejl, prebacuje vrednosti u glavnu formu ---
-  const quick = $<HTMLFormElement>('#quick');
-  if (quick) {
-    const d1 = quick.elements.namedItem('d1') as HTMLInputElement, d2 = quick.elements.namedItem('d2') as HTMLInputElement;
-    d1.min = d2.min = todayIso;
-    const oneWay = () => (quick.querySelector<HTMLInputElement>('[name=type]:checked')?.value === 'U jednom pravcu');
-    const syncReturn = () => { d2.disabled = oneWay(); if (d2.disabled) d2.value = ''; };
-    quick.querySelectorAll('[name=type]').forEach((r) => r.addEventListener('change', syncReturn));
-    d1.addEventListener('change', () => { d2.min = d1.value || todayIso; });
-    quick.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const f = new FormData(quick);
-      setField(form, 'type', 'Avio karta');
-      setField(form, 'from', String(f.get('from') ?? '').trim());
-      setField(form, 'to', String(f.get('to') ?? '').trim());
-      setField(form, 'd1', String(f.get('d1') ?? ''));
-      setField(form, 'd2', oneWay() ? '' : String(f.get('d2') ?? ''));
-      const msg = form.elements.namedItem('msg') as HTMLTextAreaElement;
-      if (oneWay() && !msg.value) msg.value = 'Let u jednom pravcu.';
-      scrollToInquiry('#f-name');
-    });
-  }
-
   // --- Dugmad sa data-inquiry-type / data-dest otvaraju formu sa popunjenim poljima ---
   document.querySelectorAll<HTMLElement>('[data-inquiry-type], [data-dest]').forEach((a) =>
     a.addEventListener('click', (e) => {
