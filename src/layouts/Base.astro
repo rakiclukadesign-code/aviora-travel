@@ -17,6 +17,7 @@ const {
 } = Astro.props;
 
 const preview = import.meta.env.PUBLIC_PREVIEW === '1';
+const noindex = preview || import.meta.env.PUBLIC_NOINDEX === '1';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site).href;
@@ -48,7 +49,7 @@ const schema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {preview && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#0B2D5B" />
 
     <link rel="icon" type="image/png" sizes="32x32" href={u('/favicon-32.png')} />
